@@ -23,6 +23,15 @@ export const personalInfo = {
 
 export const projects = [
   {
+    id: "dekonstrukt",
+    emoji: "🔍",
+    title: "Dekonstrukt",
+    description: "Aplikacja AI weryfikująca informacje z artykułów i filmów na YouTube. Dekonstruuje narracje, obnaża techniki manipulacyjne i wyciąga twarde fakty.",
+    technologies: ["Node.js", "Express", "Gemini AI", "Vanilla JS"],
+    link: "/dekonstrukt",
+    category: "AI Tool",
+  },
+  {
     id: "scadia",
     emoji: "🤖",
     title: "Scadia",

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dekonstrukt - Weryfikacja Informacji</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <h1 class="logo">Dekonstrukt.</h1>
+            <p class="subtitle">Zdemaskuj manipulację. Odkryj prawdziwe fakty w 10 sekund.</p>
+        </header>
+
+        <section class="search-section">
+            <form id="analyze-form" class="search-form">
+                <input type="url" id="url-input" placeholder="Wklej link do artykułu lub filmu na YouTube..." required>
+                <button type="submit" class="btn-primary" id="analyze-btn">
+                    <span class="btn-text">Dekonstruuj</span>
+                    <span class="loader hidden" id="btn-loader"></span>
+                </button>
+            </form>
+            <div id="error-message" class="error-message hidden"></div>
+        </section>
+
+        <section id="results-container" class="results-container hidden">
+            <!-- Dynamic content injected here -->
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
