@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polityka Prywatności / Privacy Policy — Cannabis ID</title>
+  <meta name="description" content="Cannabis ID privacy policy (PL / EN) — 100% offline encrypted Android organizer for legal medical patient documentation.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy — Cannabis ID">
+  <meta property="og:description" content="100% offline Android medical document organizer. Zero INTERNET permission, AES-256 encryption, zero tracking.">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root {
+      --bg: #f3f7f5;
+      --card: #ffffff;
+      --text: #13201b;
+      --muted: #52635c;
+      --accent: #147a4c;
+      --accent-soft: #e3f5ec;
+      --border: #d2e0d9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1512;
+        --card: #13201b;
+        --text: #edf5f1;
+        --muted: #98b0a5;
+        --accent: #4ade80;
+        --accent-soft: #173326;
+        --border: #243b31;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.9rem; line-height: 1.2; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    nav { display: flex; gap: 8px; }
+    nav a {
+      text-decoration: none;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    nav a:hover { border-color: var(--accent); }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    h2 { margin-top: 0; font-size: 1.35rem; color: var(--accent); }
+    h3 { margin: 22px 0 8px; font-size: 1.05rem; }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.9em;
+      background: var(--accent-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .notice {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <span class="badge">100% Offline • Zero INTERNET Permission</span>
+        <h1>Cannabis ID — Privacy Policy</h1>
+        <p class="meta">Ostatnia aktualizacja / Last updated: 2026-12-18 • Package: <code>pl.cannabisid.app</code></p>
+      </div>
+      <nav aria-label="Language">
+        <a href="#pl">Polski (PL)</a>
+        <a href="#en">English (EN)</a>
+      </nav>
+    </header>
+
+    <section id="pl" lang="pl">
+      <h2>Polityka Prywatności (PL)</h2>
+      <div class="notice">
+        <strong>Zasada 100% offline:</strong> Cannabis ID jest prywatnym organizerem dokumentów medycznych pacjenta. Aplikacja nie posiada uprawnienia <code>android.permission.INTERNET</code>, nie sprzedaje żadnych produktów, nie wyświetla reklam i nie wysyła żadnych danych poza urządzenie użytkownika.
+      </div>
+
+      <h3>1. Brak dostępu do internetu i chmury</h3>
+      <p><strong>Cannabis ID</strong> działa wyłącznie lokalnie na urządzeniu z systemem Android. Nie wymaga konta użytkownika, nie łączy się z serwerami zewnętrznymi i nie zbiera żadnych danych analitycznych ani telemetrycznych.</p>
+
+      <h3>2. Jakie dane przechowuje użytkownik i jak są chronione</h3>
+      <p>Wszystkie dane wprowadzane przez użytkownika (zdjęcia i pliki PDF recept, zaświadczeń, paragonów, opakowań, profil pacjenta, dziennik terapii, stan leków oraz wydatki) są zapisywane wyłącznie w prywatnej pamięci wewnętrznej aplikacji:</p>
+      <ul>
+        <li>Baza danych jest szyfrowana przy użyciu <strong>SQLCipher (AES-256)</strong>.</li>
+        <li>Załączone pliki są szyfrowane algorytmem <strong>AES-256-GCM</strong> z kluczem w sprzętowym <strong>Android Keystore</strong>.</li>
+        <li>Dostęp chroni kod <strong>PIN (PBKDF2)</strong> oraz opcjonalnie biometria urządzenia.</li>
+        <li>Domyślnie aktywna jest blokada zrzutów ekranu i ukrycie podglądu w przełączniku aplikacji (<code>FLAG_SECURE</code>).</li>
+      </ul>
+
+      <h3>3. Rozpoznawanie tekstu (OCR)</h3>
+      <p>Funkcja odczytu tekstu z dokumentów (<em>Google ML Kit Text Recognition</em>) działa <strong>wyłącznie lokalnie na urządzeniu (on-device)</strong> — żadne obrazy ani teksty nie są przesyłane przez sieć.</p>
+
+      <h3>4. Uprawnienia urządzenia</h3>
+      <ul>
+        <li><strong>Aparat / wybór plików:</strong> wyłącznie na żądanie użytkownika, aby zeskanować lub dodać dokument albo wyeksportować/przywrócić kopię <code>.cidbackup</code>.</li>
+        <li><strong>Powiadomienia (<code>POST_NOTIFICATIONS</code>):</strong> opcjonalne, wyłącznie do lokalnych przypomnień o ważności dokumentów, wizycie kontrolnej lub stanie leku.</li>
+        <li><strong>Biometria:</strong> opcjonalne, wyłącznie do lokalnego odblokowania aplikacji.</li>
+      </ul>
+
+      <h3>5. Udostępnianie i usuwanie danych</h3>
+      <p>Twórca aplikacji nie ma dostępu do żadnych danych użytkowników, nie zbiera ich i nie udostępnia podmiotom trzecim. Użytkownik może w każdej chwili wyeksportować zaszyfrowaną hasłem kopię <code>.cidbackup</code> lub trwale usunąć wszystkie dane (bazę, pliki, PIN i klucz szyfrujący) jednym przyciskiem w Ustawieniach albo odinstalowując aplikację.</p>
+
+      <h3>6. Kontakt</h3>
+      <p>W sprawach dotyczących prywatności i aplikacji Cannabis ID skontaktuj się z twórcą pod adresem e-mail: <a href="mailto:damixb.apps@proton.me"><strong>damixb.apps@proton.me</strong></a> (oraz na karcie aplikacji w Google Play).</p>
+    </section>
+
+    <section id="en" lang="en">
+      <h2>Privacy Policy (EN)</h2>
+      <div class="notice">
+        <strong>100% Offline Architecture:</strong> Cannabis ID is a private document organizer for legal medical prescription patients. The app does not request <code>android.permission.INTERNET</code>, never sells or brokers any products, shows zero ads, and never transmits any data off your device.
+      </div>
+
+      <h3>1. Zero Internet or Cloud Access</h3>
+      <p><strong>Cannabis ID</strong> runs strictly locally on your Android device. It requires no user account, connects to no external servers, and collects zero analytics or crash telemetry.</p>
+
+      <h3>2. Local Data Storage &amp; Encryption</h3>
+      <p>All information you add (photos and PDFs of prescriptions, certificates, pharmacy receipts, packaging, patient profile details, therapy journal entries, medication stock levels, and expense records) is stored exclusively inside private app internal storage:</p>
+      <ul>
+        <li>The local database is encrypted with <strong>SQLCipher (AES-256)</strong>.</li>
+        <li>Attached files are encrypted using <strong>AES-256-GCM</strong> backed by the hardware <strong>Android Keystore</strong>.</li>
+        <li>App access is protected by a <strong>PIN (PBKDF2)</strong> and optional device biometrics.</li>
+        <li>Screenshot blocking and app-switcher preview hiding (<code>FLAG_SECURE</code>) are enabled by default.</li>
+      </ul>
+
+      <h3>3. On-Device Text Recognition (OCR)</h3>
+      <p>Document OCR (<em>Google ML Kit Text Recognition</em>) runs <strong>strictly on-device</strong> — no images, PDFs, or recognized text ever leave your phone.</p>
+
+      <h3>4. Device Permissions</h3>
+      <ul>
+        <li><strong>Camera / File Picker:</strong> used only when you explicitly scan/import a document or export/restore a <code>.cidbackup</code> file.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> optional, used solely for local on-device reminders (expiring certificates, follow-up visits, low stock).</li>
+        <li><strong>Biometrics:</strong> optional, used strictly for local app unlock.</li>
+      </ul>
+
+      <h3>5. Data Sharing &amp; Deletion</h3>
+      <p>The developer has zero access to user data and never collects, sells, or shares any information with third parties. You can create a password-encrypted <code>.cidbackup</code> file or permanently wipe all local data (database, files, PIN, and Keystore key) at any time from Settings, or by uninstalling the app.</p>
+
+      <h3>6. Contact</h3>
+      <p>For privacy or support inquiries regarding Cannabis ID, contact the developer at: <a href="mailto:damixb.apps@proton.me"><strong>damixb.apps@proton.me</strong></a> (or via the Google Play store listing).</p>
+    </section>
+
+    <footer>Cannabis ID (pl.cannabisid.app) • 100% Offline Encrypted Patient Organizer</footer>
+  </main>
+</body>
+</html>

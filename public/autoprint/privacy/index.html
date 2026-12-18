@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polityka Prywatności / Privacy Policy — AutoPrint</title>
+  <meta name="description" content="AutoPrint privacy policy (PL / EN) — 100% offline Windows desktop app for multi-format CAD and PDF printing.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy — AutoPrint">
+  <meta property="og:description" content="100% offline Windows 10/11 desktop app. Zero telemetry, zero cloud uploads, zero ads.">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #161b22;
+      --muted: #57606a;
+      --accent: #0067c0;
+      --accent-soft: #e6f0fa;
+      --border: #d8dee4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1419;
+        --card: #161d24;
+        --text: #eef2f6;
+        --muted: #98a2b3;
+        --accent: #4da3ff;
+        --accent-soft: #1a2d42;
+        --border: #2a3441;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.9rem; line-height: 1.2; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    nav { display: flex; gap: 8px; }
+    nav a {
+      text-decoration: none;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    nav a:hover { border-color: var(--accent); }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    h2 { margin-top: 0; font-size: 1.35rem; color: var(--accent); }
+    h3 { margin: 22px 0 8px; font-size: 1.05rem; }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.9em;
+      background: var(--accent-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <span class="badge">100% Offline • Windows 10/11</span>
+        <h1>AutoPrint — Privacy Policy</h1>
+        <p class="meta">Ostatnia aktualizacja / Last updated: 2026-12-18 • Autor / Developer: DamixB</p>
+      </div>
+      <nav aria-label="Language">
+        <a href="#pl">Polski (PL)</a>
+        <a href="#en">English (EN)</a>
+      </nav>
+    </header>
+
+    <section id="pl" lang="pl">
+      <h2>Polityka Prywatności (PL)</h2>
+
+      <h3>1. Informacje ogólne</h3>
+      <p><strong>AutoPrint</strong> to aplikacja desktopowa dla systemu Windows działająca w <strong>100% lokalnie (offline)</strong>. Aplikacja nie wymaga zakładania konta, nie łączy się z internetem i nie przesyła żadnych dokumentów ani danych osobowych na zewnętrzne serwery.</p>
+
+      <h3>2. Jakie dane przetwarza aplikacja</h3>
+      <p>Aplikacja przetwarza dane wyłącznie lokalnie na urządzeniu użytkownika:</p>
+      <ul>
+        <li><strong>Pliki dodane do kolejki wydruku</strong> (PDF, obrazy, dokumenty biurowe) — wyłącznie w celu analizy wymiarów stron, wygenerowania lokalnego podglądu oraz przekazania zadania do systemowego bufora wydruku (<em>Windows Print Spooler</em>).</li>
+        <li><strong>Lokalną konfigurację i historię wydruków</strong> (nazwy drukarek, profile <code>DEVMODE</code>, reguły routingu, historię zadań i logi techniczne) — zapisywaną wyłącznie w lokalnym katalogu <code>%LOCALAPPDATA%\AutoPrint</code>.</li>
+      </ul>
+
+      <h3>3. Udostępnianie danych i telemetria</h3>
+      <ul>
+        <li>AutoPrint <strong>nie gromadzi, nie sprzedaje i nie udostępnia</strong> danych osobowych ani zawartości drukowanych dokumentów podmiotom trzecim.</li>
+        <li>Aplikacja <strong>nie zawiera</strong> reklam, modułów śledzących ani zewnętrznej analityki.</li>
+      </ul>
+
+      <h3>4. Kontrola użytkownika i usuwanie danych</h3>
+      <p>Użytkownik ma pełną kontrolę nad wszystkimi lokalnymi danymi: w każdej chwili może wyczyścić historię wydruków w aplikacji, wyeksportować ustawienia lub trwale usunąć folder <code>%LOCALAPPDATA%\AutoPrint</code>.</p>
+
+      <h3>5. Kontakt</h3>
+      <p>W sprawach dotyczących prywatności i wsparcia aplikacji AutoPrint skontaktuj się z twórcą pod adresem e-mail: <a href="mailto:damixb.apps@proton.me"><strong>damixb.apps@proton.me</strong></a> (oraz w karcie produktu w Microsoft Store).</p>
+    </section>
+
+    <section id="en" lang="en">
+      <h2>Privacy Policy (EN)</h2>
+
+      <h3>1. Overview</h3>
+      <p><strong>AutoPrint</strong> is a Windows desktop application that operates <strong>100% locally (offline)</strong>. The application requires no user account, makes no external network connections, and never uploads your documents or personal data to external servers.</p>
+
+      <h3>2. Data Processed Locally</h3>
+      <p>AutoPrint processes the following data strictly on your local computer:</p>
+      <ul>
+        <li><strong>Files added to your print queue</strong> (PDFs, images, Office documents) — solely to measure page dimensions, render local previews, and submit print jobs to the Windows Print Spooler.</li>
+        <li><strong>Local settings and print history</strong> (printer names, <code>DEVMODE</code> profiles, routing rules, job logs, and history records) — stored exclusively in your local folder <code>%LOCALAPPDATA%\AutoPrint</code>.</li>
+      </ul>
+
+      <h3>3. Data Sharing &amp; Telemetry</h3>
+      <ul>
+        <li>AutoPrint <strong>does not collect, sell, or share</strong> personal data or document contents with any third party.</li>
+        <li>The application contains <strong>no advertisements, trackers, or third-party analytics</strong>.</li>
+      </ul>
+
+      <h3>4. User Control &amp; Deletion</h3>
+      <p>You remain in full control of all local data. You can clear print history inside the app, export your configuration, or permanently delete <code>%LOCALAPPDATA%\AutoPrint</code> at any time.</p>
+
+      <h3>5. Contact</h3>
+      <p>For privacy or support inquiries regarding AutoPrint, contact the developer at: <a href="mailto:damixb.apps@proton.me"><strong>damixb.apps@proton.me</strong></a> (or via the Microsoft Store product page).</p>
+    </section>
+
+    <footer>AutoPrint by DamixB • Local-First Windows Software</footer>
+  </main>
+</body>
+</html>
