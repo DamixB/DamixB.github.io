@@ -52,6 +52,10 @@
     "keywords": "druk seryjny PDF, drukarnia cyfrowa, punkt ksero, reprografia, hot folder, Print Conductor alternatywa, FolderMill alternatywa, ploter CAD A4 A3 A2 A1 A0, CNC, AS9100, ITAR, NDA offline",
     "description": "Darmowa aplikacja Windows 10/11 (100% offline) dla drukarni cyfrowych, punktów ksero, pracowni reprograficznych oraz konstruktorów, zakładów CNC, narzędziowni, lotnictwa i biur CAD. Automatycznie rozpoznaje formaty A4–A0 strona po stronie, kieruje pliki PDF, obrazy i Office na wiele drukarek i ploterów z jednego PC, działa jako Watchdog Hot Folder, eksportuje historię wydruków do CSV i zapewnia pełną prywatność offline bez chmury.",
     "screenshot": [
+      "https://damixb.github.io/autoprint/assets/printshop/pl/01_drukarnia_jak_to_dziala_3_kroki.png",
+      "https://damixb.github.io/autoprint/assets/printshop/pl/02_drukarnia_hot_folder_watchdog.png",
+      "https://damixb.github.io/autoprint/assets/printshop/pl/03_drukarnia_jedno_stanowisko_wiele_maszyn.png",
+      "https://damixb.github.io/autoprint/assets/printshop/pl/04_drukarnia_historia_csv_i_dry_run.png",
       "https://damixb.github.io/autoprint/assets/pl/01_kolejka_formaty_a4_a0.png",
       "https://damixb.github.io/autoprint/assets/pl/02_podglad_cad_kontrola.png",
       "https://damixb.github.io/autoprint/assets/pl/03_drukarki_profile_devmode.png",
@@ -466,6 +470,164 @@
       font-size: 0.98rem;
     }
 
+    .workflow-band {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 22px;
+    }
+    @media (max-width: 520px) {
+      .workflow-grid { grid-template-columns: 1fr; }
+    }
+    .workflow-card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .workflow-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .workflow-media {
+      position: relative;
+      display: block;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: zoom-in;
+      width: 100%;
+      text-align: left;
+    }
+    .workflow-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(15, 20, 25, 0.78);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .workflow-card figcaption {
+      padding: 18px 20px 20px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .workflow-step {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .workflow-card strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 1.04rem;
+    }
+    .gallery-card img,
+    .hero-shot img {
+      cursor: zoom-in;
+    }
+
+    dialog.lightbox {
+      width: min(94vw, 1360px);
+      max-width: none;
+      max-height: 92vh;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    dialog.lightbox::backdrop {
+      background: rgba(10, 14, 20, 0.8);
+      backdrop-filter: blur(4px);
+    }
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .lightbox-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lightbox-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lightbox-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .lightbox-body {
+      padding: 14px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      overflow: auto;
+      max-height: calc(92vh - 58px);
+    }
+    .lightbox-body img {
+      display: block;
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .lightbox-caption {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: 860px;
+    }
+
     .table-wrap {
       overflow-x: auto;
       background: var(--surface);
@@ -580,6 +742,7 @@
       </a>
       <nav class="nav" aria-label="Nawigacja główna">
         <a href="#zastosowania">Zastosowania</a>
+        <a href="#drukarnia-workflow">Dla drukarni</a>
         <a href="#jak-dziala">Jak działa</a>
         <a href="#funkcje">Funkcje</a>
         <a href="#formaty">Formaty</a>
@@ -650,6 +813,62 @@
               <li><strong>Bezpapierowy Tryb testowy (Dry Run):</strong> weryfikacja routingu w logu na żywo przed wysłaniem rysunków na drogie media ploterowe.</li>
             </ul>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block workflow-band" id="drukarnia-workflow">
+      <div class="container">
+        <div class="section-head">
+          <span class="pillar-tag">Przewodnik wizualny 4 kroki • 1920×1080</span>
+          <h2>Jak AutoPrint przyspiesza pracę w drukarni i punkcie ksero</h2>
+          <p>Zobacz krok po kroku pełny obieg zlecenia w punkcie usługowym — od wrzucenia mieszanej paczki PDF po automatyczny Hot Folder, wielomaszynowe profile DEVMODE oraz rozliczanie wydruków w Excelu (CSV). Kliknij dowolną planszę, aby powiększyć.</p>
+        </div>
+        <div class="workflow-grid">
+          <figure class="workflow-card">
+            <button type="button" class="workflow-media" data-lightbox-trigger aria-label="Powiększ planszę: Krok 1 — 1 kliknięcie zamiast dzielenia PDF i ręcznego przełączania kaset">
+              <img src="./assets/printshop/pl/01_drukarnia_jak_to_dziala_3_kroki.png" alt="AutoPrint w drukarni cyfrowej — krok 1 z 4: 1 kliknięcie zamiast ręcznego dzielenia PDF i przełączania kaset dla formatów A4–A0" width="1920" height="1080" loading="lazy">
+              <span class="zoom-hint">Powiększ ↗</span>
+            </button>
+            <figcaption>
+              <span class="workflow-step">Krok 1 / 4</span>
+              <strong>1 kliknięcie zamiast dzielenia PDF i ręcznego przełączania kaset</strong>
+              Wrzucasz mieszaną paczkę klienta (PDF, obrazy, Office), AutoPrint mierzy każdą stronę (<code>A4–A0</code>) i wysyła arkusze na właściwe drukarki oraz ploter w kolejności od najmniejszego formatu.
+            </figcaption>
+          </figure>
+          <figure class="workflow-card">
+            <button type="button" class="workflow-media" data-lightbox-trigger aria-label="Powiększ planszę: Krok 2 — Hot Folder Watchdog za 0 zł">
+              <img src="./assets/printshop/pl/02_drukarnia_hot_folder_watchdog.png" alt="AutoPrint Hot Folder (Watchdog) za 0 zł — krok 2 z 4: automatyczne monitorowanie folderu, wykrywanie A4–A0, przenoszenie do WYDRUKOWANE i pauza rolki" width="1920" height="1080" loading="lazy">
+              <span class="zoom-hint">Powiększ ↗</span>
+            </button>
+            <figcaption>
+              <span class="workflow-step">Krok 2 / 4</span>
+              <strong>Hot Folder (Watchdog) za 0 zł — wrzuć plik klienta i gotowe</strong>
+              Wskazujesz katalog na stanowisku obsługi — nowe pliki z maila lub pendrive’a same wpadają do druku, po zakończeniu przenoszą się do <code>WYDRUKOWANE\</code>, a zmiana rolki <code>A2–A0</code> bezpiecznie pauzuje kolejkę.
+            </figcaption>
+          </figure>
+          <figure class="workflow-card">
+            <button type="button" class="workflow-media" data-lightbox-trigger aria-label="Powiększ planszę: Krok 3 — 1 komputer do wielu drukarek A4/A3 i ploterów A2–A0">
+              <img src="./assets/printshop/pl/03_drukarnia_jedno_stanowisko_wiele_maszyn.png" alt="AutoPrint w punkcie ksero — krok 3 z 4: jedno stanowisko Windows obsługujące wiele drukarek A4/A3 i ploterów A2–A0 z profilami DEVMODE" width="1920" height="1080" loading="lazy">
+              <span class="zoom-hint">Powiększ ↗</span>
+            </button>
+            <figcaption>
+              <span class="workflow-step">Krok 3 / 4</span>
+              <strong>1 komputer → drukarki A4/A3 i plotery A2–A0 bez przeklikiwania</strong>
+              Jednorazowo skanujesz urządzenia z <em>Windows Print Spooler</em> i zapisujesz profile <code>DEVMODE</code> (kasety, rolki, dupleks, kolor/B&amp;W, DPI) — nawet nowy pracownik przy ladzie drukuje bez pomyłek.
+            </figcaption>
+          </figure>
+          <figure class="workflow-card">
+            <button type="button" class="workflow-media" data-lightbox-trigger aria-label="Powiększ planszę: Krok 4 — Rozliczanie zleceń CSV i tryb testowy Dry Run">
+              <img src="./assets/printshop/pl/04_drukarnia_historia_csv_i_dry_run.png" alt="AutoPrint rozliczanie zleceń CSV i tryb testowy Dry Run — krok 4 z 4: eksport historii wydruków do Excela i bezpapierowa symulacja 100% offline" width="1920" height="1080" loading="lazy">
+              <span class="zoom-hint">Powiększ ↗</span>
+            </button>
+            <figcaption>
+              <span class="workflow-step">Krok 4 / 4</span>
+              <strong>Rozliczanie zleceń (CSV) i zero strat rolki dzięki Dry Run</strong>
+              Każdy wydruk trafia do historii gotowej na eksport CSV do Excela i szybki dodruk, a bezpapierowy tryb testowy <strong>Dry Run</strong> pozwala przetestować reguły i paczki na sucho — w 100% offline.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -862,5 +1081,76 @@
       </div>
     </div>
   </footer>
+
+  <dialog class="lightbox" id="image-lightbox" aria-label="Podgląd powiększonej grafiki">
+    <div class="lightbox-head">
+      <span class="lightbox-title" id="lightbox-title">Podgląd grafiki</span>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-btn" id="lightbox-prev" aria-label="Poprzednia grafika">← Poprzednia</button>
+        <button type="button" class="lightbox-btn" id="lightbox-next" aria-label="Następna grafika">Następna →</button>
+        <button type="button" class="lightbox-btn" id="lightbox-close" aria-label="Zamknij podgląd">Zamknij ✕</button>
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const dialog = document.getElementById("image-lightbox");
+      if (!dialog || typeof dialog.showModal !== "function") return;
+      const imgEl = document.getElementById("lightbox-img");
+      const titleEl = document.getElementById("lightbox-title");
+      const captionEl = document.getElementById("lightbox-caption");
+      const prevBtn = document.getElementById("lightbox-prev");
+      const nextBtn = document.getElementById("lightbox-next");
+      const closeBtn = document.getElementById("lightbox-close");
+      const items = Array.from(document.querySelectorAll(".workflow-card img, .gallery-card img, .hero-shot img"));
+      let currentIndex = 0;
+
+      function getCaption(img) {
+        const fig = img.closest("figure");
+        if (fig) {
+          const strong = fig.querySelector("figcaption strong");
+          const cap = fig.querySelector("figcaption");
+          return {
+            title: strong ? strong.textContent.trim() : img.alt,
+            text: cap ? cap.textContent.trim().replace(/\s+/g, " ") : img.alt
+          };
+        }
+        return { title: img.alt, text: img.alt };
+      }
+
+      function render(idx) {
+        currentIndex = (idx + items.length) % items.length;
+        const target = items[currentIndex];
+        const info = getCaption(target);
+        imgEl.src = target.currentSrc || target.src;
+        imgEl.alt = target.alt;
+        titleEl.textContent = info.title + " (" + (currentIndex + 1) + "/" + items.length + ")";
+        captionEl.textContent = info.text;
+      }
+
+      items.forEach(function (img, idx) {
+        const trigger = img.closest("[data-lightbox-trigger]") || img;
+        trigger.addEventListener("click", function () {
+          render(idx);
+          dialog.showModal();
+        });
+      });
+
+      prevBtn.addEventListener("click", function () { render(currentIndex - 1); });
+      nextBtn.addEventListener("click", function () { render(currentIndex + 1); });
+      closeBtn.addEventListener("click", function () { dialog.close(); });
+      dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+      document.addEventListener("keydown", function (e) {
+        if (!dialog.open) return;
+        if (e.key === "ArrowLeft") render(currentIndex - 1);
+        if (e.key === "ArrowRight") render(currentIndex + 1);
+      });
+    })();
+  </script>
 </body>
 </html>
