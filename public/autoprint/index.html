@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoPrint CAD — Darmowe drukowanie mieszanych PDF i rysunków CAD (A4–A0) | Windows 10/11</title>
+  <meta name="description" content="Darmowa aplikacja Windows (100% offline) do automatycznego rozpoznawania formatów A4–A0 w wielostronicowych plikach PDF i CAD oraz kierowania stron na właściwe drukarki i plotery.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="DamixB">
+  <link rel="canonical" href="https://damixb.github.io/autoprint/">
+  <link rel="alternate" hreflang="pl" href="https://damixb.github.io/autoprint/">
+  <link rel="alternate" hreflang="en" href="https://damixb.github.io/autoprint/en/">
+  <link rel="alternate" hreflang="x-default" href="https://damixb.github.io/autoprint/en/">
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AutoPrint CAD — DamixB">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://damixb.github.io/autoprint/">
+  <meta property="og:title" content="AutoPrint CAD — Automatyczne drukowanie mieszanych PDF i CAD (A4–A0)">
+  <meta property="og:description" content="Koniec z ręcznym dzieleniem wielostronicowych PDF-ów. Rozpoznaj A4–A0 strona po stronie i drukuj na drukarki biurowe oraz plotery jednym kliknięciem. Darmowa, 100% offline.">
+  <meta property="og:image" content="https://damixb.github.io/autoprint/assets/pl/01_kolejka_formaty_a4_a0.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="AutoPrint CAD — kolejka mieszanych dokumentów PDF i automatyczne wykrywanie formatów A4–A0 w Windows 11">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AutoPrint CAD — Automatyczne drukowanie mieszanych PDF i CAD (A4–A0)">
+  <meta name="twitter:description" content="Darmowa aplikacja Windows 10/11 (100% offline) dla biur projektowych: automatyczne rozpoznawanie A4–A0, profile DEVMODE, Watchdog i tryb Dry Run.">
+  <meta name="twitter:image" content="https://damixb.github.io/autoprint/assets/pl/01_kolejka_formaty_a4_a0.png">
+
+  <!-- Structured Data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AutoPrint CAD",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "CAD & PDF Batch Printing Utility",
+    "operatingSystem": "Windows 10 (1809+), Windows 11 (64-bit)",
+    "softwareVersion": "1.2.0",
+    "inLanguage": ["pl", "en"],
+    "isAccessibleForFree": true,
+    "url": "https://damixb.github.io/autoprint/",
+    "downloadUrl": "https://apps.microsoft.com/detail/9P2RQ657KCL2",
+    "installUrl": "https://apps.microsoft.com/detail/9P2RQ657KCL2",
+    "description": "Darmowa aplikacja desktopowa dla systemu Windows (100% offline), która automatycznie analizuje wymiary stron (A4, A3, A2, A1, A0) w wielostronicowych plikach PDF i rysunkach CAD, a następnie kieruje każdą stronę na właściwą drukarkę, kasetę lub rolkę plotera bez ręcznego dzielenia plików.",
+    "screenshot": [
+      "https://damixb.github.io/autoprint/assets/pl/01_kolejka_formaty_a4_a0.png",
+      "https://damixb.github.io/autoprint/assets/pl/02_podglad_cad_kontrola.png",
+      "https://damixb.github.io/autoprint/assets/pl/03_drukarki_profile_devmode.png",
+      "https://damixb.github.io/autoprint/assets/pl/04_automatyzacja_watchdog.png",
+      "https://damixb.github.io/autoprint/assets/pl/05_tryb_testowy_ciemny_motyw.png",
+      "https://damixb.github.io/autoprint/assets/pl/06_historia_eksport_csv.png"
+    ],
+    "featureList": [
+      "Automatyczne wykrywanie formatów ISO A4, A3, A2, A1 i A0 strona po stronie w wielostronicowych PDF",
+      "Kierowanie stron na różne drukarki biurowe, kasety i rolki plotera przez Windows Print Spooler",
+      "Niezależne profile DEVMODE (format, kaseta/rolka, kolor/B&W, dupleks, skalowanie 1:1 CAD, DPI)",
+      "Podgląd CAD ze zbliżeniem tabliczki rysunkowej, zoom wektorowy i obrót strony klawiszem R",
+      "Kolejność drukowania A4 -> A3 -> A2 -> A1 -> A0 oraz opcjonalna pauza na zmianę rolki plotera",
+      "Monitorowanie folderu (Watchdog) i automatyczne akcje po wydruku",
+      "Tryb testowy (Dry Run) bez zużycia papieru i tuszu",
+      "Historia wydruków z eksportem do CSV (Excel) oraz 100% lokalne działanie offline bez konta i telemetrii"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "PLN",
+      "availability": "https://schema.org/InStock",
+      "url": "https://apps.microsoft.com/detail/9P2RQ657KCL2"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "DamixB",
+      "url": "https://damixb.github.io/",
+      "email": "damixb.apps@proton.me"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Jak automatycznie wydrukować wielostronicowy PDF zawierający różne formaty (A4, A3, A1, A0) na różne drukarki?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "W AutoPrint CAD jednorazowo przypisujesz swoje drukarki i plotery z systemu Windows do formatów A4–A0 w zakładce Drukarki i profile. Następnie przeciągasz wielostronicowy plik PDF lub cały folder do kolejki i klikasz Drukuj — aplikacja mierzy każdą stronę osobno w milimetrach i wysyła arkusze A4/A3 na drukarkę biurową, a rysunki A2/A1/A0 na ploter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy AutoPrint CAD wysyła projekty budowlane lub pliki PDF do chmury?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nie. AutoPrint CAD działa w 100% lokalnie (offline) na komputerze z systemem Windows. Nie wymaga zakładania konta, nie łączy się z internetem, nie wysyła dokumentów na żadne serwery zewnętrzne i nie zbiera telemetrii — dzięki czemu nadaje się do pracy z poufną dokumentacją projektową objętą NDA."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy AutoPrint CAD współpracuje z ploterami HP DesignJet, Canon imagePROGRAF i Epson SureColor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak. Aplikacja nie ma wpisanych na sztywno modeli urządzeń — korzysta bezpośrednio z systemowego bufora wydruku Windows Print Spooler oraz profili sterownika DEVMODE. Obsługuje każdą lokalną i sieciową drukarkę oraz każdy ploter zainstalowany w systemie Windows 10 lub Windows 11."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy AutoPrint CAD jest darmowy i czy zawiera reklamy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AutoPrint CAD jest w pełni darmową aplikacją w Microsoft Store — bez subskrypcji, bez ukrytych opłat, bez reklam i bez modułów śledzących."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Jak bezpiecznie przetestować reguły drukowania przed wysłaniem dużej paczki rysunków na ploter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Wystarczy włączyć wbudowany Tryb testowy (Dry Run) w ustawieniach. Aplikacja przeanalizuje wszystkie pliki, dopasuje formaty i profile drukarek oraz pokaże szczegółowy plan trasowania w dzienniku operacji na żywo bez zużycia ani jednej kartki papieru."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Jakie formaty plików obsługuje AutoPrint CAD?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Natywnie (bez dodatkowych programów) obsługiwane są pliki PDF, obrazy (PNG, JPG, JPEG, TIFF, BMP, WEBP, SVG) oraz pliki tekstowe TXT. Dokumenty biurowe (DOCX, DOC, ODT, XLSX, XLS, PPTX, PPT, RTF) są obsługiwane opcjonalnie po zainstalowaniu bezpłatnego LibreOffice — konwersja odbywa się w 100% lokalnie."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Co dzieje się z niestandardowymi lub wydłużonymi arkuszami CAD?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AutoPrint CAD mierzy dokładne wymiary każdej strony w milimetrach z tolerancją dla rysunków CAD i skanów. Arkusze o niestandardowych wymiarach są automatycznie dopasowywane do najbliższego formatu ISO i wyraźnie oznaczane do weryfikacji, a w podglądzie możesz zmienić skalowanie (w tym 1:1 z ochroną marginesów plotera), obrócić stronę o 90° klawiszem R lub odznaczyć zbędny arkusz."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3f9;
+      --text: #161b22;
+      --muted: #57606a;
+      --accent: #0067c0;
+      --accent-hover: #00549e;
+      --accent-soft: #e6f0fa;
+      --border: #d8dee4;
+      --success: #0f7b0f;
+      --success-soft: #dff6dd;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1419;
+        --surface: #161d24;
+        --surface-alt: #1d2630;
+        --text: #eef2f6;
+        --muted: #98a2b3;
+        --accent: #4da3ff;
+        --accent-hover: #74b8ff;
+        --accent-soft: #1a2d42;
+        --border: #2a3441;
+        --success: #6ccb5f;
+        --success-soft: #17331b;
+        --shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .nav a:hover { color: var(--text); background: var(--surface-alt); }
+    .nav a.lang-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff !important;
+      border: 1px solid transparent;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-sm { padding: 8px 14px; font-size: 0.88rem; }
+
+    .hero {
+      padding: 56px 0 36px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 auto 16px;
+      max-width: 860px;
+      font-size: clamp(1.95rem, 3.8vw, 3rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+    }
+    .hero-lead {
+      margin: 0 auto 28px;
+      max-width: 740px;
+      font-size: 1.12rem;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .trust-pill {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .hero-shot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    section.block {
+      padding: 44px 0;
+    }
+    .section-head {
+      margin-bottom: 26px;
+      max-width: 760px;
+    }
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      line-height: 1.22;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .gallery-card figcaption {
+      padding: 16px 18px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+    .gallery-card strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+    code {
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.88em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .nda-banner {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+    .nda-banner h2 { margin: 0 0 8px; font-size: 1.35rem; }
+    .nda-banner p { margin: 0; color: var(--muted); max-width: 680px; }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a { text-decoration: none; color: var(--muted); }
+    .footer-links a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/logo.png" alt="Logo AutoPrint CAD" width="34" height="34">
+        <span>AutoPrint CAD</span>
+      </a>
+      <nav class="nav" aria-label="Nawigacja główna">
+        <a href="#jak-dziala">Jak działa</a>
+        <a href="#funkcje">Funkcje</a>
+        <a href="#formaty">Formaty</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://damixb.github.io/autoprint/privacy/">Prywatność</a>
+        <a class="lang-pill" href="./en/" hreflang="en">EN</a>
+        <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9P2RQ657KCL2" target="_blank" rel="noopener">Microsoft Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Darmowa aplikacja • 100% Offline • Windows 10 / 11 (x64)</span>
+        <h1>Automatyczne drukowanie mieszanych PDF i rysunków CAD (A4–A0)</h1>
+        <p class="hero-lead">
+          Koniec z ręcznym dzieleniem dokumentacji projektowej. <strong>AutoPrint CAD</strong> analizuje wymiary każdej strony w milimetrach, rozpoznaje formaty ISO (<code>A4</code>, <code>A3</code>, <code>A2</code>, <code>A1</code>, <code>A0</code>) i jednym kliknięciem wysyła arkusze na właściwe drukarki biurowe, kasety oraz rolki plotera w systemie Windows.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P2RQ657KCL2" target="_blank" rel="noopener">
+            Pobierz bezpłatnie z Microsoft Store
+          </a>
+          <a class="btn btn-secondary" href="#jak-dziala">
+            Zobacz, jak to działa
+          </a>
+        </div>
+        <div class="trust-row" aria-label="Najważniejsze zalety bezpieczeństwa">
+          <span class="trust-pill">✓ 0 zł w Microsoft Store</span>
+          <span class="trust-pill">✓ 100% lokalnie (bez chmury)</span>
+          <span class="trust-pill">✓ Bezpieczne dla projektów NDA</span>
+          <span class="trust-pill">✓ Brak konta i telemetrii</span>
+        </div>
+        <div class="hero-shot">
+          <img src="./assets/pl/01_kolejka_formaty_a4_a0.png" alt="AutoPrint CAD — główna kolejka mieszanych dokumentów PDF i rysunków CAD z automatycznym rozpoznawaniem formatów A4–A0" width="1920" height="1080" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="jak-dziala">
+      <div class="container">
+        <div class="section-head">
+          <h2>Jak to działa w 3 krokach</h2>
+          <p>Zaprojektowane dla biur projektowych, architektów, konstruktorów, instalatorów i geodetów pracujących z mieszanymi paczkami PDF.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="step-num">1</div>
+            <h3>Przypisz własne drukarki (raz)</h3>
+            <p>AutoPrint CAD automatycznie wczytuje wyłącznie drukarki lokalne, sieciowe i plotery zainstalowane w Twoim Windows (<em>Windows Print Spooler</em>). Sam wskazujesz, która drukarka, kaseta lub rolka obsługuje dany format (<code>A4</code>–<code>A0</code>).</p>
+          </article>
+          <article class="card">
+            <div class="step-num">2</div>
+            <h3>Wrzuć pliki PDF lub całe foldery</h3>
+            <p>Przeciągnij mieszane PDF-y, obrazy lub skróty <code>.lnk</code> do okna kolejki (albo wklej <code>Ctrl+V</code>). Program mierzy każdą stronę osobno w milimetrach, wykrywa orientację i dopasowuje ją do Twoich profili.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">3</div>
+            <h3>Kliknij „Drukuj” (lub przetestuj Dry Run)</h3>
+            <p>Strony drukują się w uporządkowanej kolejności od najmniejszego formatu (<code>A4 → A3 → A2 → A1 → A0</code>), z opcjonalną pauzą na zmianę rolki plotera i bez marnowania papieru.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="funkcje">
+      <div class="container">
+        <div class="section-head">
+          <h2>Stworzone pod realne wymagania biur projektowych i CAD</h2>
+          <p>Pełna kontrola nad skalowaniem 1:1, profilami sterowników DEVMODE i automatyzacją wydruków w natywnym stylu Windows 11.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Analiza formatów strona po stronie</h3>
+            <p>Precyzyjny pomiar wymiarów w milimetrach z tolerancją dla rysunków CAD i skanów. Niestandardowe arkusze dopasowują się do najbliższego formatu ISO i otrzymują wyraźne oznaczenie do weryfikacji.</p>
+          </article>
+          <article class="card">
+            <h3>Niezależne profile DEVMODE i routing</h3>
+            <p>Ustaw osobno format papieru, kasetę lub rolkę, kolor/B&amp;W, dupleks, DPI oraz skalowanie (<code>Dopasuj</code>, <code>1:1</code> z ochroną marginesów plotera, <code>Wypełnij</code>). Kieruj strony po formacie, orientacji lub fragmencie nazwy pliku.</p>
+          </article>
+          <article class="card">
+            <h3>Podgląd CAD i zbliżenie tabliczki</h3>
+            <p>Wyostrzone miniatury cienkich linii technicznych, podgląd po najechaniu myszką z przybliżeniem tabliczki rysunkowej (prawy dolny róg), interaktywny zoom wektorowy oraz szybki obrót 90° klawiszem <code>R</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Kolejność A4→A0 i pauza rolki</h3>
+            <p>Najpierw wychodzą dokumenty biurowe A4/A3, a na końcu wielki format, z możliwością wstrzymania kolejki podczas zmiany rolki plotera (<code>A2</code>–<code>A0</code>).</p>
+          </article>
+          <article class="card">
+            <h3>Automatyzacja Watchdog</h3>
+            <p>Wskaż monitorowany folder, aby nowe pliki same wpadały do kolejki lub drukowały się automatycznie. Po wydruku pliki mogą trafiać do podfolderu <code>WYDRUKOWANE\</code> lub Kosza.</p>
+          </article>
+          <article class="card">
+            <h3>Tryb Dry Run i historia CSV</h3>
+            <p>Zasymuluj cały pakiet bez zużycia ani jednej kartki papieru. Rejestruj historię zadań z ponawianiem jednym kliknięciem, eksportem raportów do Excela (CSV) i kopią ustawień.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="galeria">
+      <div class="container">
+        <div class="section-head">
+          <h2>Zrzuty ekranu aplikacji</h2>
+          <p>Przejrzysty interfejs dopasowany do Windows 11 — z automatycznym motywem jasnym/ciemnym i pełnym językiem polskim oraz angielskim.</p>
+        </div>
+        <div class="grid-2">
+          <figure class="gallery-card">
+            <img src="./assets/pl/02_podglad_cad_kontrola.png" alt="Podgląd rysunków CAD ze zbliżeniem tabliczki rysunkowej i kontrolą pojedynczych stron" width="1920" height="1080" loading="lazy">
+            <figcaption><strong>Podgląd CAD i kontrola strony</strong>Zbliżenie tabliczki rysunkowej, wyostrzone linie techniczne, obrót klawiszem R i szybkie odznaczanie zbędnych stron.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="./assets/pl/03_drukarki_profile_devmode.png" alt="Konfiguracja drukarek Windows i niezależnych profili sterownika DEVMODE" width="1920" height="1080" loading="lazy">
+            <figcaption><strong>Twoje drukarki i profile DEVMODE</strong>Automatyczne wykrywanie urządzeń z Windows Print Spooler oraz precyzyjne reguły dla kaset i rolek plotera.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="./assets/pl/04_automatyzacja_watchdog.png" alt="Ustawienia monitorowania folderu Watchdog i akcji po wydruku" width="1920" height="1080" loading="lazy">
+            <figcaption><strong>Automatyzacja Watchdog</strong>Monitorowanie folderu z automatycznym kolejkowaniem, drukowaniem i przenoszeniem wydrukowanych plików.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="./assets/pl/05_tryb_testowy_ciemny_motyw.png" alt="Tryb testowy Dry Run w ciemnym motywie Windows 11 z dziennikiem operacji" width="1920" height="1080" loading="lazy">
+            <figcaption><strong>Tryb testowy (Dry Run) i motyw ciemny</strong>Symulacja całej paczki projektowej bez zużycia tuszu i papieru wraz z podglądem logu trasowania na żywo.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="./assets/pl/06_historia_eksport_csv.png" alt="Historia wydruków w AutoPrint CAD z eksportem zestawień do pliku CSV" width="1920" height="1080" loading="lazy">
+            <figcaption><strong>Historia wydruków i eksport CSV</strong>Pełny rejestr zadań z wyszukiwaniem, ponawianiem wydruku jednym kliknięciem i eksportem raportów do Excela.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="./assets/pl/01_kolejka_formaty_a4_a0.png" alt="Kolejka mieszanych plików PDF A4–A0 gotowa do wydruku jednym kliknięciem" width="1920" height="1080" loading="lazy">
+            <figcaption><strong>Mieszana kolejka A4–A0</strong>Przeciągnij wielostronicowe projekty i wydrukuj wszystkie formaty jednym kliknięciem w kolejności od A4 do A0.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="formaty">
+      <div class="container">
+        <div class="section-head">
+          <h2>Obsługiwane formaty i wymagania systemowe</h2>
+          <p>Konkretna specyfikacja techniczna — bez ukrytych zależności chmurowych.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kategoria</th>
+                <th>Szczegóły obsługi w AutoPrint CAD</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Formaty papieru ISO</strong></td>
+                <td><code>A4</code>, <code>A3</code>, <code>A2</code>, <code>A1</code>, <code>A0</code> (pionowo i poziomo) + automatyczne dopasowanie formatów niestandardowych CAD do najbliższego ISO z flagą weryfikacji.</td>
+              </tr>
+              <tr>
+                <td><strong>Pliki obsługiwane natywnie</strong></td>
+                <td><code>.pdf</code>, obrazy (<code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.tiff</code>, <code>.bmp</code>, <code>.webp</code>, <code>.svg</code>), pliki tekstowe (<code>.txt</code>) oraz skróty Windows (<code>.lnk</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Dokumenty biurowe (opcjonalnie)</strong></td>
+                <td><code>.docx</code>, <code>.doc</code>, <code>.odt</code>, <code>.xlsx</code>, <code>.xls</code>, <code>.pptx</code>, <code>.ppt</code>, <code>.rtf</code> — konwertowane w 100% lokalnie przy zainstalowanym bezpłatnym <strong>LibreOffice</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>System operacyjny</strong></td>
+                <td>Windows 10 (wersja 1809 lub nowsza) oraz Windows 11 (64-bit, architektura <code>x64</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Pamięć RAM i drukarki</strong></td>
+                <td>Minimum 4 GB RAM (zalecane 8 GB przy dużych arkuszach CAD A1/A0). Dowolne lokalne i sieciowe drukarki oraz plotery dostępne w <em>Windows Print Spooler</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Model i prywatność</strong></td>
+                <td>Darmowa aplikacja w Microsoft Store (ID: <code>9P2RQ657KCL2</code>), 100% offline, brak konta, brak reklam, brak telemetrii.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="nda-banner">
+          <div>
+            <h2>Bezpieczeństwo dokumentacji i zgodność z NDA</h2>
+            <p>Projekty budowlane, konstrukcyjne i instalacyjne często podlegają klauzulom poufności. AutoPrint CAD przetwarza wszystkie pliki wyłącznie w pamięci Twojego komputera, nie wysyła danych do sieci i zapisuje ustawienia lokalnie w <code>%LOCALAPPDATA%\AutoPrint</code>.</p>
+          </div>
+          <a class="btn btn-secondary" href="https://damixb.github.io/autoprint/privacy/">Czytaj Politykę Prywatności</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Najczęstsze pytania (FAQ)</h2>
+          <p>Odpowiedzi na kluczowe pytania biur projektowych, administratorów IT i użytkowników Windows.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Jak automatycznie wydrukować wielostronicowy PDF zawierający różne formaty (A4, A3, A1, A0) na różne drukarki?</summary>
+            <p>W AutoPrint CAD jednorazowo przypisujesz swoje drukarki i plotery z systemu Windows do formatów A4–A0 w zakładce <em>Drukarki i profile</em>. Następnie przeciągasz wielostronicowy plik PDF lub cały folder do kolejki i klikasz „Drukuj” — aplikacja mierzy każdą stronę osobno w milimetrach i wysyła arkusze A4/A3 na drukarkę biurową, a rysunki A2/A1/A0 na ploter.</p>
+          </details>
+          <details>
+            <summary>Czy AutoPrint CAD wysyła projekty budowlane lub pliki PDF do chmury?</summary>
+            <p>Nie. AutoPrint CAD działa w 100% lokalnie (offline) na komputerze z systemem Windows. Nie wymaga zakładania konta, nie łączy się z internetem, nie wysyła dokumentów na żadne serwery zewnętrzne i nie zbiera telemetrii — dzięki czemu nadaje się do pracy z poufną dokumentacją projektową objętą NDA.</p>
+          </details>
+          <details>
+            <summary>Czy AutoPrint CAD współpracuje z ploterami HP DesignJet, Canon imagePROGRAF i Epson SureColor?</summary>
+            <p>Tak. Aplikacja nie ma wpisanych na sztywno modeli urządzeń — korzysta bezpośrednio z systemowego bufora wydruku <em>Windows Print Spooler</em> oraz profili sterownika <code>DEVMODE</code>. Obsługuje każdą lokalną i sieciową drukarkę oraz każdy ploter zainstalowany w systemie Windows 10 lub Windows 11.</p>
+          </details>
+          <details>
+            <summary>Czy AutoPrint CAD jest darmowy i czy zawiera reklamy?</summary>
+            <p>AutoPrint CAD jest w pełni darmową aplikacją w Microsoft Store — bez subskrypcji, bez ukrytych opłat, bez reklam i bez modułów śledzących.</p>
+          </details>
+          <details>
+            <summary>Jak bezpiecznie przetestować reguły drukowania przed wysłaniem dużej paczki rysunków na ploter?</summary>
+            <p>Wystarczy włączyć wbudowany <strong>Tryb testowy (Dry Run)</strong> w ustawieniach. Aplikacja przeanalizuje wszystkie pliki, dopasuje formaty i profile drukarek oraz pokaże szczegółowy plan trasowania w dzienniku operacji na żywo bez zużycia ani jednej kartki papieru.</p>
+          </details>
+          <details>
+            <summary>Jakie formaty plików obsługuje AutoPrint CAD?</summary>
+            <p>Natywnie (bez dodatkowych programów) obsługiwane są pliki PDF, obrazy (PNG, JPG, JPEG, TIFF, BMP, WEBP, SVG) oraz pliki tekstowe TXT. Dokumenty biurowe (DOCX, DOC, ODT, XLSX, XLS, PPTX, PPT, RTF) są obsługiwane opcjonalnie po zainstalowaniu bezpłatnego LibreOffice — konwersja odbywa się w 100% lokalnie.</p>
+          </details>
+          <details>
+            <summary>Co dzieje się z niestandardowymi lub wydłużonymi arkuszami CAD?</summary>
+            <p>AutoPrint CAD mierzy dokładne wymiary każdej strony w milimetrach z tolerancją dla rysunków CAD i skanów. Arkusze o niestandardowych wymiarach są automatycznie dopasowywane do najbliższego formatu ISO i wyraźnie oznaczane do weryfikacji, a w podglądzie możesz zmienić skalowanie (w tym <code>1:1</code> z ochroną marginesów plotera), obrócić stronę o 90° klawiszem <code>R</code> lub odznaczyć zbędny arkusz.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 DamixB • AutoPrint CAD • Lokalny program dla Windows 10/11</div>
+      <div class="footer-links">
+        <a href="https://apps.microsoft.com/detail/9P2RQ657KCL2" target="_blank" rel="noopener">Microsoft Store</a>
+        <a href="https://damixb.github.io/autoprint/privacy/">Polityka Prywatności</a>
+        <a href="./en/" hreflang="en">English version</a>
+        <a href="mailto:damixb.apps@proton.me">Kontakt: damixb.apps@proton.me</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

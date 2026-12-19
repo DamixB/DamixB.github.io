@@ -23,6 +23,15 @@ export const personalInfo = {
 
 export const projects = [
   {
+    id: "autoprint",
+    emoji: "🖨️",
+    title: "AutoPrint CAD",
+    description: "Darmowa aplikacja Windows (100% offline) do automatycznego rozpoznawania formatów A4–A0 w mieszanych plikach PDF/CAD i kierowania stron na właściwe drukarki, kasety oraz rolki plotera.",
+    technologies: ["Windows 10/11", "CAD / PDF", "DEVMODE", "100% Offline"],
+    link: "/autoprint/",
+    category: "Aplikacja Windows",
+  },
+  {
     id: "dekonstrukt",
     emoji: "🔍",
     title: "Dekonstrukt",

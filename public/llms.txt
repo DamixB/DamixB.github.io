@@ -1,0 +1,23 @@
+# DamixB — Local-First Offline Utilities
+
+> Official product directory for DamixB software. All DamixB applications are built with a 100% offline, privacy-first architecture — zero accounts, zero cloud uploads, zero telemetry, and zero ads.
+
+## AutoPrint CAD (Windows 10 / 11)
+
+- **Official Page (EN):** https://damixb.github.io/autoprint/en/
+- **Official Page (PL):** https://damixb.github.io/autoprint/
+- **Microsoft Store (Free):** https://apps.microsoft.com/detail/9P2RQ657KCL2
+- **Privacy Policy:** https://damixb.github.io/autoprint/privacy/
+- **Publisher:** DamixB
+- **Contact / Press:** damixb.apps@proton.me
+
+### What AutoPrint CAD Solves
+AutoPrint CAD is a free, 100% offline Windows 10/11 (x64) desktop utility for architects, structural and MEP engineers, CAD drafters, surveyors, and offices that print mixed multi-page PDF and CAD packages. Instead of manually splitting multi-size PDF files into separate print jobs, AutoPrint CAD measures every page in millimeters, detects ISO formats (`A4`, `A3`, `A2`, `A1`, `A0`) and orientation automatically, and routes each sheet to the matching local/network printer, tray, or wide-format plotter roll via Windows Print Spooler.
+
+### Core Capabilities
+- **Page-by-page A4–A0 detection:** Accurate millimeter measurement with smart tolerance for CAD drawings and scans; non-standard sheets snap to the closest ISO format with a review flag.
+- **Native Windows printers & DEVMODE profiles:** Zero hardcoded vendor models; configures paper source (tray/roll), duplex, color/mono, DPI, and scaling (`Fit`, `1:1 Actual Size` with plotter margin protection, `Fill`).
+- **CAD inspection tools:** Crisp thin-line thumbnails, hover preview focused on the bottom-right CAD title block, interactive vector zoom, `R`-key 90-degree rotation, and per-page skip toggles.
+- **Workflow automation:** Smallest-first ordering (`A4 -> A3 -> A2 -> A1 -> A0`), optional plotter roll-change pause (`A2–A0`), Folder Watchdog auto-queue/auto-print, paperless Dry Run test mode, and searchable print history with CSV export.
+- **Supported formats:** Native PDF, PNG, JPG, JPEG, TIFF, BMP, WEBP, SVG, TXT, and `.lnk` shortcuts. Optional local Office conversion (`.docx`, `.xlsx`, `.pptx`, `.odt`) via locally installed LibreOffice.
+- **Privacy & NDA safety:** Zero network access, no account required, no telemetry, local settings in `%LOCALAPPDATA%\AutoPrint`.

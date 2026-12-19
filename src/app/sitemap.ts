@@ -13,6 +13,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${baseUrl}/autoprint/`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 1,
+      alternates: {
+        languages: {
+          pl: `${baseUrl}/autoprint/`,
+          en: `${baseUrl}/autoprint/en/`,
+        },
+      },
+    },
+    {
+      url: `${baseUrl}/autoprint/en/`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 1,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/autoprint/en/`,
+          pl: `${baseUrl}/autoprint/`,
+        },
+      },
+    },
+    {
+      url: `${baseUrl}/autoprint/privacy/`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.4,
+    },
+    {
       url: `${baseUrl}/projekty`,
       lastModified: new Date(),
       changeFrequency: 'monthly',

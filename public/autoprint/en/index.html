@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoPrint CAD — Free Batch Printing for Mixed PDF &amp; CAD Drawings (A4–A0) | Windows 10/11</title>
+  <meta name="description" content="Free, 100% offline Windows 10/11 utility that detects A4–A0 page sizes inside mixed multi-page PDFs and CAD packages and routes every sheet to the right printer, tray, or plotter roll.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="DamixB">
+  <link rel="canonical" href="https://damixb.github.io/autoprint/en/">
+  <link rel="alternate" hreflang="en" href="https://damixb.github.io/autoprint/en/">
+  <link rel="alternate" hreflang="pl" href="https://damixb.github.io/autoprint/">
+  <link rel="alternate" hreflang="x-default" href="https://damixb.github.io/autoprint/en/">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AutoPrint CAD — DamixB">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:url" content="https://damixb.github.io/autoprint/en/">
+  <meta property="og:title" content="AutoPrint CAD — Automatic Batch Printing for Mixed PDF &amp; CAD (A4–A0)">
+  <meta property="og:description" content="Stop splitting mixed multi-page PDFs by hand. Detect A4–A0 sizes page by page and route sheets to office printers and wide-format plotters in one click. Free, 100% offline.">
+  <meta property="og:image" content="https://damixb.github.io/autoprint/assets/en/01_queue_formats_a4_a0.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="AutoPrint CAD — mixed PDF and CAD queue with automatic A4–A0 format detection on Windows 11">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AutoPrint CAD — Automatic Batch Printing for Mixed PDF &amp; CAD (A4–A0)">
+  <meta name="twitter:description" content="Free 100% offline Windows 10/11 desktop app for engineering &amp; architecture teams: A4–A0 detection, DEVMODE profiles, Folder Watchdog, and paperless Dry Run.">
+  <meta name="twitter:image" content="https://damixb.github.io/autoprint/assets/en/01_queue_formats_a4_a0.png">
+
+  <!-- Structured Data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AutoPrint CAD",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "CAD & PDF Batch Printing Utility",
+    "operatingSystem": "Windows 10 (1809+), Windows 11 (64-bit)",
+    "softwareVersion": "1.2.0",
+    "inLanguage": ["en", "pl"],
+    "isAccessibleForFree": true,
+    "url": "https://damixb.github.io/autoprint/en/",
+    "downloadUrl": "https://apps.microsoft.com/detail/9P2RQ657KCL2",
+    "installUrl": "https://apps.microsoft.com/detail/9P2RQ657KCL2",
+    "description": "Free, 100% offline Windows 10/11 desktop utility that measures every page in millimeters inside mixed multi-page PDFs and CAD drawing sets (A4, A3, A2, A1, A0) and automatically routes each sheet to the matching office printer, tray, or wide-format plotter roll.",
+    "screenshot": [
+      "https://damixb.github.io/autoprint/assets/en/01_queue_formats_a4_a0.png",
+      "https://damixb.github.io/autoprint/assets/en/02_cad_preview_page_control.png",
+      "https://damixb.github.io/autoprint/assets/en/03_printers_profiles_devmode.png",
+      "https://damixb.github.io/autoprint/assets/en/04_automation_watchdog.png",
+      "https://damixb.github.io/autoprint/assets/en/05_dry_run_dark_mode.png",
+      "https://damixb.github.io/autoprint/assets/en/06_history_csv_export.png"
+    ],
+    "featureList": [
+      "Page-by-page ISO A4, A3, A2, A1, and A0 paper size detection inside mixed multi-page PDFs",
+      "Automatic routing to local and network office printers, paper trays, and plotter rolls via Windows Print Spooler",
+      "Independent DEVMODE driver profiles (paper source, duplex, color/mono, DPI, 1:1 CAD scaling)",
+      "Crisp CAD thumbnails, hover preview with title-block close-up, vector zoom, and 90-degree rotation (R key)",
+      "Smallest-first print order (A4 -> A3 -> A2 -> A1 -> A0) with optional plotter roll-change pause",
+      "Folder Watchdog automation with post-print move or Recycle Bin actions",
+      "Paperless Dry Run simulation mode with live operation logs",
+      "Searchable print history with CSV export and 100% offline local processing without accounts or telemetry"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://apps.microsoft.com/detail/9P2RQ657KCL2"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "DamixB",
+      "url": "https://damixb.github.io/",
+      "email": "damixb.apps@proton.me"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can I automatically print a mixed-size PDF (A4, A3, A1, A0) to different printers and plotters on Windows?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In AutoPrint CAD, assign your installed Windows printers, trays, and plotter rolls to A4–A0 formats once under Printers & Profiles. Then drop any mixed multi-page PDF or folder into the queue and click Print — AutoPrint CAD measures each page in millimeters and sends A4/A3 sheets to your office printer and A2/A1/A0 drawings to your wide-format plotter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does AutoPrint CAD upload confidential CAD drawings or PDFs to the cloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. AutoPrint CAD runs 100% locally (offline) on your Windows PC. It requires no account, makes zero network connections, uploads no files, and collects no telemetry — making it suitable for confidential architectural and engineering documentation under NDA."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does AutoPrint CAD work with HP DesignJet, Canon imagePROGRAF, and Epson SureColor plotters?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. AutoPrint CAD uses zero hardcoded vendor models and connects directly to your installed local and network printers via Windows Print Spooler and native DEVMODE driver profiles. Any printer or wide-format plotter installed on Windows 10 or Windows 11 works out of the box."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is AutoPrint CAD really free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. AutoPrint CAD is completely free on the Microsoft Store with no subscriptions, no paywalls, no ads, and no tracking."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I verify routing rules without wasting plotter paper?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enable the built-in Dry Run (Test Mode) in Settings. AutoPrint CAD analyzes every sheet, applies your printer profiles and routing rules, and displays the full execution trace in the live log without sending anything to physical hardware."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which file formats does AutoPrint CAD support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Natively (no extra software required), AutoPrint CAD supports PDF, images (PNG, JPG, JPEG, TIFF, BMP, WEBP, SVG), plain text (TXT), and Windows shortcuts (.lnk). Office documents (DOCX, DOC, ODT, XLSX, XLS, PPTX, PPT, RTF) are optionally supported when free LibreOffice is installed locally (100% local conversion)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does AutoPrint CAD handle non-standard or elongated CAD sheets?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every page is measured in millimeters with smart tolerance for CAD plots and scans. Non-standard sheet dimensions automatically snap to the nearest ISO format and are flagged for quick verification. You can switch scaling (including 1:1 Actual Size with plotter margin protection), rotate 90 degrees with the R key, or uncheck pages to skip."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3f9;
+      --text: #161b22;
+      --muted: #57606a;
+      --accent: #0067c0;
+      --accent-hover: #00549e;
+      --accent-soft: #e6f0fa;
+      --border: #d8dee4;
+      --success: #0f7b0f;
+      --success-soft: #dff6dd;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1419;
+        --surface: #161d24;
+        --surface-alt: #1d2630;
+        --text: #eef2f6;
+        --muted: #98a2b3;
+        --accent: #4da3ff;
+        --accent-hover: #74b8ff;
+        --accent-soft: #1a2d42;
+        --border: #2a3441;
+        --success: #6ccb5f;
+        --success-soft: #17331b;
+        --shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .nav a:hover { color: var(--text); background: var(--surface-alt); }
+    .nav a.lang-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff !important;
+      border: 1px solid transparent;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-sm { padding: 8px 14px; font-size: 0.88rem; }
+
+    .hero {
+      padding: 56px 0 36px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 auto 16px;
+      max-width: 860px;
+      font-size: clamp(1.95rem, 3.8vw, 3rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+    }
+    .hero-lead {
+      margin: 0 auto 28px;
+      max-width: 740px;
+      font-size: 1.12rem;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .trust-pill {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .hero-shot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    section.block {
+      padding: 44px 0;
+    }
+    .section-head {
+      margin-bottom: 26px;
+      max-width: 760px;
+    }
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      line-height: 1.22;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .gallery-card figcaption {
+      padding: 16px 18px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+    .gallery-card strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+    code {
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.88em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .nda-banner {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+    .nda-banner h2 { margin: 0 0 8px; font-size: 1.35rem; }
+    .nda-banner p { margin: 0; color: var(--muted); max-width: 680px; }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a { text-decoration: none; color: var(--muted); }
+    .footer-links a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="../assets/logo.png" alt="AutoPrint CAD logo" width="34" height="34">
+        <span>AutoPrint CAD</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#formats">Formats</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://damixb.github.io/autoprint/privacy/#en">Privacy</a>
+        <a class="lang-pill" href="../" hreflang="pl">PL</a>
+        <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9P2RQ657KCL2" target="_blank" rel="noopener">Microsoft Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Free App • 100% Offline • Windows 10 / 11 (x64)</span>
+        <h1>Automatic Batch Printing for Mixed PDF &amp; CAD Drawings (A4–A0)</h1>
+        <p class="hero-lead">
+          Stop splitting multi-page engineering PDFs by hand. <strong>AutoPrint CAD</strong> measures every page in millimeters, detects ISO sizes (<code>A4</code>, <code>A3</code>, <code>A2</code>, <code>A1</code>, <code>A0</code>) and orientation automatically, and routes each sheet to the matching Windows printer, tray, or wide-format plotter roll in one click.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P2RQ657KCL2" target="_blank" rel="noopener">
+            Get Free on Microsoft Store
+          </a>
+          <a class="btn btn-secondary" href="#how-it-works">
+            See how it works
+          </a>
+        </div>
+        <div class="trust-row" aria-label="Key trust highlights">
+          <span class="trust-pill">✓ Free on Microsoft Store</span>
+          <span class="trust-pill">✓ 100% Local Offline</span>
+          <span class="trust-pill">✓ Safe for NDA Drawings</span>
+          <span class="trust-pill">✓ Zero Account or Telemetry</span>
+        </div>
+        <div class="hero-shot">
+          <img src="../assets/en/01_queue_formats_a4_a0.png" alt="AutoPrint CAD — mixed PDF and CAD print queue with automatic A4–A0 paper size detection on Windows 11" width="1920" height="1080" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2>How It Works in 3 Steps</h2>
+          <p>Purpose-built for architects, structural and MEP engineers, CAD drafters, surveyors, and offices printing mixed drawing packages every day.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="step-num">1</div>
+            <h3>Assign Your Own Printers (Once)</h3>
+            <p>AutoPrint CAD automatically discovers only the local and network printers connected to your Windows PC (<em>Windows Print Spooler</em>). You decide which printer, paper tray, or plotter roll handles each size (<code>A4</code>–<code>A0</code>).</p>
+          </article>
+          <article class="card">
+            <div class="step-num">2</div>
+            <h3>Drop PDFs or Whole Folders</h3>
+            <p>Drag mixed PDFs, images, or Windows shortcuts (<code>.lnk</code>) into the queue (or paste with <code>Ctrl+V</code>). Every page is measured individually in millimeters and matched to your rules.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">3</div>
+            <h3>Click “Print” (or Test in Dry Run)</h3>
+            <p>Sheets print cleanly from smallest to largest (<code>A4 → A3 → A2 → A1 → A0</code>), with an optional pause prompt whenever the plotter needs a roll change — zero sorting, zero wasted paper.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Engineered for Real CAD &amp; AEC Workflows</h2>
+          <p>Precision 1:1 scaling, native Windows DEVMODE driver profiles, and folder automation inside a minimalist Windows 11 interface.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Page-by-Page A4–A0 Detection</h3>
+            <p>Measures every sheet in millimeters with smart tolerance for CAD drawings and scans. Non-standard sheets snap to the closest ISO size and are flagged clearly for review.</p>
+          </article>
+          <article class="card">
+            <h3>DEVMODE Profiles &amp; Routing Rules</h3>
+            <p>Configure tray/roll source, color/mono, duplex, render DPI, and scaling (<code>Fit</code>, <code>1:1 Actual Size</code> with plotter margin protection, <code>Fill</code>). Route sheets by paper size, orientation, or filename filter.</p>
+          </article>
+          <article class="card">
+            <h3>CAD Title-Block Preview &amp; Zoom</h3>
+            <p>Thin technical linework stays crisp in thumbnails, hover previews zoom straight into the bottom-right title block, and interactive vector zoom plus 90° rotation (<code>R</code> key) let you verify every sheet.</p>
+          </article>
+          <article class="card">
+            <h3>A4→A0 Order &amp; Roll-Change Pause</h3>
+            <p>Print office documentation first and large-format sheets last, with an optional pause prompt between <code>A2</code>, <code>A1</code>, and <code>A0</code> plotter rolls.</p>
+          </article>
+          <article class="card">
+            <h3>Folder Watchdog Automation</h3>
+            <p>Monitor a directory so new incoming drawings queue or auto-print automatically. Completed files can be moved to a <code>PRINTED\</code> subfolder or Recycle Bin.</p>
+          </article>
+          <article class="card">
+            <h3>Dry Run Mode &amp; CSV History</h3>
+            <p>Simulate entire drawing batches without touching ink or paper. Keep a searchable print log with one-click re-queuing, Excel CSV export, and configuration backup.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>Application Screenshots</h2>
+          <p>Clean native Windows 11 aesthetic with automatic Light/Dark mode and instant English / Polish interface switching.</p>
+        </div>
+        <div class="grid-2">
+          <figure class="gallery-card">
+            <img src="../assets/en/02_cad_preview_page_control.png" alt="CAD drawing preview with title-block close-up and per-page override controls" width="1920" height="1080" loading="lazy">
+            <figcaption><strong>CAD Preview &amp; Page Control</strong>Hover preview with bottom-right title-block close-up, vector zoom inspector, R-key rotation, and per-page skip toggles.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="../assets/en/03_printers_profiles_devmode.png" alt="Windows printer discovery and independent DEVMODE driver profiles" width="1920" height="1080" loading="lazy">
+            <figcaption><strong>Connected Printers &amp; DEVMODE Profiles</strong>Automatic discovery from Windows Print Spooler with dedicated driver settings for trays and plotter rolls.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="../assets/en/04_automation_watchdog.png" alt="Folder Watchdog monitoring and post-print automation settings" width="1920" height="1080" loading="lazy">
+            <figcaption><strong>Folder Watchdog Automation</strong>Watch any local or shared folder to automatically queue, print, and archive completed PDF sets.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="../assets/en/05_dry_run_dark_mode.png" alt="Paperless Dry Run test mode in Windows 11 Dark Mode with live operation logs" width="1920" height="1080" loading="lazy">
+            <figcaption><strong>Dry Run Test Mode &amp; Dark Theme</strong>Verify complex multi-format routing in live logs before sending a single page to hardware.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="../assets/en/06_history_csv_export.png" alt="Searchable print history in AutoPrint CAD with one-click CSV export" width="1920" height="1080" loading="lazy">
+            <figcaption><strong>Print History &amp; CSV Export</strong>Track timestamps, sheets, formats, and printers, re-queue older jobs in one click, and export reports to Excel.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="../assets/en/01_queue_formats_a4_a0.png" alt="Mixed A4–A0 PDF print queue ready for one-click batch plotting" width="1920" height="1080" loading="lazy">
+            <figcaption><strong>Mixed A4–A0 Queue</strong>Drop mixed engineering packages and dispatch every page from A4 to A0 in a single click.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="formats">
+      <div class="container">
+        <div class="section-head">
+          <h2>Supported Formats &amp; System Requirements</h2>
+          <p>Transparent technical specs with zero cloud dependencies.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Specification</th>
+                <th>AutoPrint CAD Support</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ISO Paper Sizes</strong></td>
+                <td><code>A4</code>, <code>A3</code>, <code>A2</code>, <code>A1</code>, <code>A0</code> (portrait &amp; landscape) plus automatic nearest-ISO matching with review flags for non-standard CAD sheets.</td>
+              </tr>
+              <tr>
+                <td><strong>Built-in File Formats</strong></td>
+                <td><code>.pdf</code>, images (<code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.tiff</code>, <code>.bmp</code>, <code>.webp</code>, <code>.svg</code>), plain text (<code>.txt</code>), and Windows shortcuts (<code>.lnk</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Office Documents (Optional)</strong></td>
+                <td><code>.docx</code>, <code>.doc</code>, <code>.odt</code>, <code>.xlsx</code>, <code>.xls</code>, <code>.pptx</code>, <code>.ppt</code>, <code>.rtf</code> — converted 100% locally when free <strong>LibreOffice</strong> is installed.</td>
+              </tr>
+              <tr>
+                <td><strong>Operating System</strong></td>
+                <td>Windows 10 (version 1809 or higher) and Windows 11 (64-bit, <code>x64</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Memory &amp; Hardware</strong></td>
+                <td>4 GB RAM minimum (8 GB recommended for large A1/A0 CAD plots). Works with any local or network printer/plotter installed in <em>Windows Print Spooler</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Distribution &amp; Privacy</strong></td>
+                <td>Free on Microsoft Store (ID: <code>9P2RQ657KCL2</code>), 100% offline, no account, no ads, zero telemetry.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="nda-banner">
+          <div>
+            <h2>Built for Confidential Projects &amp; NDA Compliance</h2>
+            <p>Architectural, structural, and MEP documentation rarely belongs in cloud print services. AutoPrint CAD runs strictly offline on your workstation, never transmits files externally, and keeps settings locally in <code>%LOCALAPPDATA%\AutoPrint</code>.</p>
+          </div>
+          <a class="btn btn-secondary" href="https://damixb.github.io/autoprint/privacy/#en">Read Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers for CAD engineers, architects, and Windows IT administrators.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>How can I automatically print a mixed-size PDF (A4, A3, A1, A0) to different printers and plotters on Windows?</summary>
+            <p>In AutoPrint CAD, assign your installed Windows printers, trays, and plotter rolls to A4–A0 formats once under <em>Printers &amp; Profiles</em>. Then drop any mixed multi-page PDF or folder into the queue and click Print — AutoPrint CAD measures each page in millimeters and sends A4/A3 sheets to your office printer and A2/A1/A0 drawings to your wide-format plotter.</p>
+          </details>
+          <details>
+            <summary>Does AutoPrint CAD upload confidential CAD drawings or PDFs to the cloud?</summary>
+            <p>No. AutoPrint CAD runs 100% locally (offline) on your Windows PC. It requires no account, makes zero network connections, uploads no files, and collects no telemetry — making it suitable for confidential architectural and engineering documentation under NDA.</p>
+          </details>
+          <details>
+            <summary>Does AutoPrint CAD work with HP DesignJet, Canon imagePROGRAF, and Epson SureColor plotters?</summary>
+            <p>Yes. AutoPrint CAD uses zero hardcoded vendor models and connects directly to your installed local and network printers via <em>Windows Print Spooler</em> and native <code>DEVMODE</code> driver profiles. Any printer or wide-format plotter installed on Windows 10 or Windows 11 works out of the box.</p>
+          </details>
+          <details>
+            <summary>Is AutoPrint CAD really free?</summary>
+            <p>Yes. AutoPrint CAD is completely free on the Microsoft Store with no subscriptions, no paywalls, no ads, and no tracking.</p>
+          </details>
+          <details>
+            <summary>How can I verify routing rules without wasting plotter paper?</summary>
+            <p>Enable the built-in <strong>Dry Run (Test Mode)</strong> in Settings. AutoPrint CAD analyzes every sheet, applies your printer profiles and routing rules, and displays the full execution trace in the live log without sending anything to physical hardware.</p>
+          </details>
+          <details>
+            <summary>Which file formats does AutoPrint CAD support?</summary>
+            <p>Natively (no extra software required), AutoPrint CAD supports PDF, images (PNG, JPG, JPEG, TIFF, BMP, WEBP, SVG), plain text (TXT), and Windows shortcuts (<code>.lnk</code>). Office documents (DOCX, DOC, ODT, XLSX, XLS, PPTX, PPT, RTF) are optionally supported when free LibreOffice is installed locally (100% local conversion).</p>
+          </details>
+          <details>
+            <summary>How does AutoPrint CAD handle non-standard or elongated CAD sheets?</summary>
+            <p>Every page is measured in millimeters with smart tolerance for CAD plots and scans. Non-standard sheet dimensions automatically snap to the nearest ISO format and are flagged for quick verification. You can switch scaling (including <code>1:1 Actual Size</code> with plotter margin protection), rotate 90 degrees with the <code>R</code> key, or uncheck pages to skip.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 DamixB • AutoPrint CAD • Local-First Windows 10/11 Software</div>
+      <div class="footer-links">
+        <a href="https://apps.microsoft.com/detail/9P2RQ657KCL2" target="_blank" rel="noopener">Microsoft Store</a>
+        <a href="https://damixb.github.io/autoprint/privacy/#en">Privacy Policy</a>
+        <a href="../" hreflang="pl">Wersja polska</a>
+        <a href="mailto:damixb.apps@proton.me">Contact: damixb.apps@proton.me</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
