@@ -25,9 +25,9 @@ export const projects = [
   {
     id: "autoprint",
     emoji: "🖨️",
-    title: "AutoPrint CAD",
-    description: "Darmowa aplikacja Windows (100% offline) do automatycznego rozpoznawania formatów A4–A0 w mieszanych plikach PDF/CAD i kierowania stron na właściwe drukarki, kasety oraz rolki plotera.",
-    technologies: ["Windows 10/11", "CAD / PDF", "DEVMODE", "100% Offline"],
+    title: "AutoPrint: Batch PDF, Print Shop & CAD",
+    description: "Darmowa aplikacja Windows (100% offline) dla drukarni cyfrowych, punktów ksero, biur i zakładów CNC: automatyczne rozpoznawanie A4–A0 w PDF i obrazach, Hot Folder (Watchdog), profile DEVMODE i historia CSV.",
+    technologies: ["Windows 10/11", "Print Shop / Hot Folder", "Batch PDF & CAD", "100% Offline"],
     link: "/autoprint/",
     category: "Aplikacja Windows",
   },
