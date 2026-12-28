@@ -24,16 +24,6 @@ export const projects = [
     category: "Aplikacje",
   },
   {
-    id: "dekonstrukt",
-    emoji: "🔍",
-    title: "Dekonstrukt",
-    description:
-      "Aplikacja AI weryfikująca informacje z artykułów i filmów na YouTube. Analizuje narracje, wskazuje techniki manipulacyjne i wyciąga twarde fakty.",
-    technologies: ["Node.js", "Express", "Gemini AI", "Web App"],
-    link: "/dekonstrukt",
-    category: "Aplikacje",
-  },
-  {
     id: "scadia",
     emoji: "🤖",
     title: "Scadia",
