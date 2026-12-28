@@ -256,11 +256,11 @@ export default function RegulaminPage() {
                 W razie pytań dotyczących Regulaminu prosimy o kontakt pod
                 adresem:{" "}
                 <a
-                  href="mailto:damian.barszcz99@gmail.com"
+                  href="mailto:damixb.apps@proton.me"
                   className="underline underline-offset-2"
                   style={{ color: "var(--accent-neon)" }}
                 >
-                  damian.barszcz99@gmail.com
+                  damixb.apps@proton.me
                 </a>
                 .
               </li>

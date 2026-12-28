@@ -10,18 +10,16 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://damixb.github.io"),
-  title: "DamixB — Developer & Creator | Portfolio",
+  title: "DamixB — Aplikacje, narzędzia i strony WWW",
   description:
-    "Portfolio projektów webowych, narzędzi AI i rozwiązań cyfrowych. Sprawdź moje realizacje i skontaktuj się ze mną.",
+    "Katalog aplikacji desktopowych, narzędzi webowych i stron internetowych wydawcy DamixB.",
   keywords: [
-    "damixb",
-    "portfolio",
-    "developer",
-    "druk 3D",
-    "React",
-    "Next.js",
-    "web developer",
-    "AI tools",
+    "DamixB",
+    "AutoPrint",
+    "aplikacje Windows",
+    "narzędzia webowe",
+    "kalkulatory",
+    "strony WWW",
   ],
   authors: [{ name: "DamixB", url: "https://damixb.github.io" }],
   creator: "DamixB",
@@ -29,9 +27,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "DamixB — Developer & Creator",
+    title: "DamixB — Aplikacje, narzędzia i strony WWW",
     description:
-      "Portfolio projektów webowych, narzędzi AI i rozwiązań cyfrowych.",
+      "Niezależne aplikacje desktopowe, narzędzia webowe i strony internetowe.",
     url: "https://damixb.github.io",
     siteName: "damixb.github.io",
     locale: "pl_PL",
@@ -41,15 +39,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DamixB — Developer & Creator Portfolio",
+        alt: "DamixB — Aplikacje, narzędzia i strony WWW",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DamixB — Developer & Creator",
+    title: "DamixB — Aplikacje, narzędzia i strony WWW",
     description:
-      "Portfolio projektów webowych, narzędzi AI i rozwiązań cyfrowych.",
+      "Niezależne aplikacje desktopowe, narzędzia webowe i strony internetowe.",
     images: ["/og-image.png"],
   },
   robots: {

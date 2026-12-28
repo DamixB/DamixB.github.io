@@ -67,11 +67,11 @@ export default function PolitykaPrywatnosciPage() {
               W sprawach dotyczących ochrony danych osobowych możesz skontaktować
               się z Administratorem pod adresem e-mail:{" "}
               <a
-                href="mailto:damian.barszcz99@gmail.com"
+                href="mailto:damixb.apps@proton.me"
                 className="underline underline-offset-2"
                 style={{ color: "var(--accent-neon)" }}
               >
-                damian.barszcz99@gmail.com
+                damixb.apps@proton.me
               </a>
               .
             </p>
@@ -249,11 +249,11 @@ export default function PolitykaPrywatnosciPage() {
               W celu realizacji swoich praw, skontaktuj się z Administratorem
               pod adresem:{" "}
               <a
-                href="mailto:damian.barszcz99@gmail.com"
+                href="mailto:damixb.apps@proton.me"
                 className="underline underline-offset-2"
                 style={{ color: "var(--accent-neon)" }}
               >
-                damian.barszcz99@gmail.com
+                damixb.apps@proton.me
               </a>
               .
             </p>

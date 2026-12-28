@@ -11,7 +11,7 @@ import { fadeInUp, viewportConfig } from "@/lib/animations";
 // Pierwsza wiadomość poprosi Cię o aktywację formularza na e-mailu.
 // WAŻNE: Zamień poniższy hash na swój unikalny alias z FormSubmit
 // (otrzymasz go po pierwszej aktywacji), aby nie ujawniać adresu email.
-const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/damian.barszcz99@gmail.com";
+const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/damixb.apps@proton.me";
 // ════════════════════════════════════════════════════════════════
 
 export default function ContactSection() {
@@ -59,7 +59,7 @@ export default function ContactSection() {
       />
 
       <div className="mx-auto max-w-4xl px-6 relative z-10">
-        <SectionHeading title="Kontakt" subtitle="Masz pomysł? Porozmawiajmy" />
+        <SectionHeading title="Kontakt" subtitle="Pytania o aplikacje, wsparcie lub zgłoszenia" />
 
         <motion.div
           className="mt-12"
@@ -108,10 +108,18 @@ export default function ContactSection() {
                 aria-describedby={status === "error" ? "form-error" : undefined}
               >
                 <h3 className="text-xl font-semibold mb-2 color-primary">
-                  Napisz do mnie
+                  Wyślij wiadomość
                 </h3>
                 <p className="text-sm mb-6 color-muted">
-                  Wypełnij formularz — odpowiadam w ciągu 24h.
+                  Wypełnij formularz lub napisz bezpośrednio na{" "}
+                  <a
+                    href="mailto:damixb.apps@proton.me"
+                    className="underline underline-offset-2"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    damixb.apps@proton.me
+                  </a>
+                  .
                 </p>
 
                 <div className="grid gap-5 sm:grid-cols-2">

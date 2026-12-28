@@ -1,24 +1,62 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { projects } from "@/lib/data";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { fadeInUp, staggerContainer, viewportConfig } from "@/lib/animations";
 
+const ALL_CATEGORY = "Wszystkie";
+
 export default function ProjectsSection() {
+  const categories = useMemo(() => {
+    const unique = Array.from(new Set(projects.map((p) => p.category)));
+    return [ALL_CATEGORY, ...unique];
+  }, []);
+
+  const [activeCategory, setActiveCategory] = useState(ALL_CATEGORY);
+
+  const visibleProjects =
+    activeCategory === ALL_CATEGORY
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
+
   return (
     <section id="projects" className="section-padding relative">
       <div className="mx-auto max-w-6xl px-6 relative z-10">
-        <SectionHeading title="Projekty" subtitle="Moje realizacje i narzędzia" />
+        <SectionHeading
+          title="Aplikacje i projekty"
+          subtitle="Narzędzia desktopowe, aplikacje webowe i strony WWW"
+        />
+
+        {/* Category Filter */}
+        <div className="mt-10 flex flex-wrap justify-center gap-2.5">
+          {categories.map((cat) => {
+            const isActive = cat === activeCategory;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 ${
+                  isActive ? "glass-button glass-button-primary" : "glass-button"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
 
         <motion.div
-          className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          key={activeCategory}
+          className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
           variants={staggerContainer}
           initial="initial"
           whileInView="animate"
           viewport={viewportConfig}
         >
-          {projects.map((project) => (
+          {visibleProjects.map((project) => (
             <motion.div key={project.id} variants={fadeInUp}>
               <div className="glass-card group relative flex h-full flex-col p-6">
                 {/* Header: Emoji + Category */}
@@ -38,9 +76,7 @@ export default function ProjectsSection() {
                 </div>
 
                 {/* Title */}
-                <h3
-                  className="mb-3 text-xl font-bold transition-colors duration-300 group-hover:text-[var(--accent-blue)] color-primary"
-                >
+                <h3 className="mb-3 text-xl font-bold transition-colors duration-300 group-hover:text-[var(--accent-blue)] color-primary">
                   {project.title}
                 </h3>
 
