@@ -4,6 +4,9 @@
 
 ## AutoPrint: Batch PDF, Print Shop & CAD (Windows 10 / 11)
 
+- **Tagline (EN):** One folder, one click.
+- **Tagline (PL):** Cały folder, jedno kliknięcie.
+- **Version:** 1.2.2
 - **App UI Name:** AutoPrint
 - **Microsoft Store Name:** AutoPrint: Batch PDF, Print Shop & CAD
 - **Official Page (EN):** https://damixb.github.io/autoprint/en/
@@ -15,17 +18,17 @@
 
 ### Primary Use Cases (Two Core Pillars)
 1. **Digital Print Shops, Copy Shops & Reprographics Studios (Primary):**
-   - Multi-printer batch printing from one Windows PC to unlimited office printers, production presses, and wide-format plotters via Windows Print Spooler.
-   - **Watchdog Hot Folder:** monitors a local or shared folder to automatically queue or print incoming customer files and archive completed orders into `PRINTED\`.
+   - Multi-printer batch printing from one Windows PC to unlimited office printers, production presses, and wide-format plotters using all printers installed in Windows.
+   - **Automatic folder:** monitors a local or shared folder to automatically queue or print incoming customer files and archive completed orders into `PRINTED\`.
    - **Order Billing & Tracking:** searchable print history with one-click Excel CSV export (timestamps, files, sheet formats, printers, copies).
    - **Multi-format batching:** native PDF, PNG, JPG, JPEG, TIFF, BMP, WEBP, SVG, TXT, and `.lnk` shortcuts, plus optional local Office conversion (`.docx`, `.xlsx`, `.pptx`, `.odt`) via free LibreOffice.
    - **Free offline alternative to Print Conductor and FolderMill:** zero subscriptions, zero watermarks, zero device caps.
 2. **Design Engineers, CNC Workshops, Toolrooms, Aerospace & CAD Offices:**
-   - Page-by-page millimeter measurement (`A4`, `A3`, `A2`, `A1`, `A0`) with nearest-ISO snapping and review flags for non-standard CAD sheets.
-   - Independent `DEVMODE` driver profiles including `1:1 Actual Size` CAD scaling with plotter margin protection, duplex, color/mono, tray/roll source, and render DPI.
-   - Crisp thin-line CAD thumbnails, bottom-right title-block hover preview, interactive vector zoom, `R`-key 90-degree rotation, and smallest-first (`A4 -> A0`) dispatch with optional plotter roll-change pauses.
+   - Page-by-page millimeter measurement from the smallest to the largest paper size with closest-size matching and review flags for non-standard CAD sheets.
+   - Independent saved printer and tray settings including `1:1 Actual Size` CAD scaling with plotter margin protection, duplex, color/mono, tray/roll source, and print quality.
+   - Crisp thin-line CAD thumbnails, bottom-right title-block hover preview, interactive vector zoom, `R`-key 90-degree rotation, and smallest-to-largest dispatch order with optional plotter roll-change pauses.
    - **100% offline security:** zero network connections, zero cloud uploads, and zero telemetry — ready for confidential documentation under **NDA, AS9100, and ITAR**.
 
 ### Additional Highlights
-- **Dry Run (Test Mode):** simulates complex batches in live operation logs without consuming ink or plotter paper.
+- **Paperless test mode:** simulates complex batches in live operation logs without consuming ink or plotter paper.
 - **Native Windows 11 UI:** automatic Light/Dark mode, full English and Polish localization, local settings stored exclusively in `%LOCALAPPDATA%\AutoPrint`.
