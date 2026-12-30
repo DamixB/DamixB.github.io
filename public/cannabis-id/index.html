@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cannabis ID — 100% Offline Medical Patient Document Vault (Android)</title>
+  <meta name="description" content="Free, 100% offline, AES-256 encrypted Android document organizer for legal medical cannabis patients. Open your prescription, doctor letter, and pharmacy receipt in 1 tap during police stops or travel.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cannabis ID — 100% Offline Patient Document Vault">
+  <meta property="og:description" content="Keep your prescription, medical certificate, and pharmacy invoice ready in 1 tap — 100% offline, AES-256 encrypted, zero INTERNET permission, no account, no ads.">
+  <meta property="og:image" content="https://damixb.github.io/cannabis-id/assets/feature_graphic.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <style>
+    :root {
+      --bg: #f3f7f5;
+      --bg-alt: #eaf2ee;
+      --card: #ffffff;
+      --text: #102019;
+      --muted: #4b6157;
+      --accent: #147a4c;
+      --accent-hover: #0f623c;
+      --accent-soft: #dff4ea;
+      --border: #d0dfd7;
+      --shadow: 0 12px 32px rgba(16, 32, 25, 0.08);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1410;
+        --bg-alt: #101d17;
+        --card: #13221b;
+        --text: #edf6f1;
+        --muted: #98b1a5;
+        --accent: #4ade80;
+        --accent-hover: #22c55e;
+        --accent-soft: #163325;
+        --border: #233a2f;
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #07140d;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 42px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; padding: 36px 0 28px; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .hero p.lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #06140c;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .hero-visual {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .hero-visual img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+    }
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      letter-spacing: -0.01em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* Video card */
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .video-card video {
+      width: 100%;
+      border-radius: 14px;
+      background: #000;
+      display: block;
+      max-height: 620px;
+    }
+
+    /* Galleries */
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: zoom-in;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .shot-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-alt);
+    }
+    .shot-caption {
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Feature cards */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Compliance notice */
+    .notice {
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .notice h3 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 1.08rem;
+    }
+    .notice p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Beta steps */
+    .beta-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .step {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #06140c;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .step h4 { margin: 0; font-size: 1rem; }
+    .step p { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1; }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 10, 8, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Language visibility */
+    [data-lang="pl"] { display: none; }
+    body.lang-pl [data-lang="en"] { display: none; }
+    body.lang-pl [data-lang="pl"] { display: revert; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="Cannabis ID icon">
+        <span>Cannabis ID</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demo"><span data-lang="en">Demo Video</span><span data-lang="pl">Wideo demo</span></a>
+        <a href="#mockups"><span data-lang="en">Mockups</span><span data-lang="pl">Mockupy</span></a>
+        <a href="#screenshots"><span data-lang="en">Screenshots</span><span data-lang="pl">Zrzuty ekranu</span></a>
+        <a href="#features"><span data-lang="en">Features</span><span data-lang="pl">Funkcje</span></a>
+        <a href="#beta"><span data-lang="en">Closed Beta</span><span data-lang="pl">Testy Beta</span></a>
+        <a href="privacy/"><span data-lang="en">Privacy Policy</span><span data-lang="pl">Prywatność</span></a>
+        <div class="lang-switch" aria-label="Language switch">
+          <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btn-pl" onclick="setLang('pl')">PL</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span data-lang="en">Android App • 100% Offline • Free Closed Beta</span>
+          <span data-lang="pl">Aplikacja Android • 100% Offline • Darmowa Beta</span>
+        </div>
+        <h1>
+          <span data-lang="en">Your medical cannabis documents ready in 1 tap — 100% offline.</span>
+          <span data-lang="pl">Twoje dokumenty pacjenta MM w 1 kliknięciu — 100% offline.</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="en"><strong>Cannabis ID</strong> is a free, encrypted Android document vault built for legal medical cannabis patients. Open your prescription, doctor certificate, and pharmacy receipt in full screen during roadside checks, police stops, or travel — even with zero signal.</span>
+          <span data-lang="pl"><strong>Cannabis ID</strong> to darmowy, szyfrowany organizer dokumentów na Androida dla legalnych pacjentów medycznej marihuany. Otwórz receptę, zaświadczenie od lekarza i fakturę z apteki na pełnym ekranie jednym kliknięciem przy kontroli lub w podróży — bez zasięgu.</span>
+        </p>
+        <div class="badges">
+          <span class="badge">Zero INTERNET Permission</span>
+          <span class="badge">AES-256 + Keystore</span>
+          <span class="badge">No Account • No Cloud • No Ads</span>
+          <span class="badge">10 Languages (EN, PL, DE, CS, ES, FR, IT, NL, PT, UK)</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#beta">
+            <span data-lang="en">Join Google Play Beta</span>
+            <span data-lang="pl">Dołącz do testów Google Play</span>
+          </a>
+          <a class="btn btn-secondary" href="#demo">
+            <span data-lang="en">Watch 34s Demo Video</span>
+            <span data-lang="pl">Obejrzyj wideo demo (34 s)</span>
+          </a>
+          <a class="btn btn-secondary" href="privacy/">
+            <span data-lang="en">Privacy Policy</span>
+            <span data-lang="pl">Polityka prywatności</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/feature_graphic.png" alt="Cannabis ID feature overview">
+      </div>
+    </section>
+
+    <!-- Compliance Notice -->
+    <section style="padding-top: 8px;">
+      <div class="notice">
+        <h3>
+          <span data-lang="en">Strictly a Personal Offline Document Organizer (Non-Commercial)</span>
+          <span data-lang="pl">Wyłącznie prywatny organizer dokumentów offline (niekomercyjny)</span>
+        </h3>
+        <p>
+          <span data-lang="en"><strong>Cannabis ID does not sell, advertise, broker, order, or deliver any cannabis or THC products</strong>, does not link to dispensaries or pharmacies, and does not provide medical advice. It does not even request the Android <code>INTERNET</code> permission — all records stay exclusively encrypted on the user's device.</span>
+          <span data-lang="pl"><strong>Cannabis ID nie sprzedaje, nie reklamuje ani nie pośredniczy w zakupie produktów z konopi lub THC</strong>, nie łączy się z aptekami i nie udziela porad medycznych. Aplikacja nie posiada nawet uprawnienia <code>INTERNET</code> — wszystkie dane pozostają wyłącznie lokalnie na urządzeniu użytkownika.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Video Demo -->
+    <section id="demo">
+      <div class="section-head">
+        <h2>
+          <span data-lang="en">App Demo Video</span>
+          <span data-lang="pl">Film demonstracyjny aplikacji</span>
+        </h2>
+        <p>
+          <span data-lang="en">A quick walkthrough showing the discreet Home screen, 1-tap full-screen document viewer, offline OCR, medication stock tracker, therapy journal, and encrypted local backup (sample test data only).</span>
+          <span data-lang="pl">Krótki przegląd pokazujący dyskretny ekran główny, podgląd dokumentów w 1 kliknięciu, offline OCR, stan leków, dziennik terapii i szyfrowaną kopię zapasową (wyłącznie przykładowe dane testowe).</span>
+        </p>
+      </div>
+      <div class="video-card">
+        <video controls preload="metadata" poster="assets/feature_graphic.png">
+          <source src="assets/demo_en.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+    </section>
+
+    <!-- Mockups Gallery -->
+    <section id="mockups">
+      <div class="section-head">
+        <h2>
+          <span data-lang="en">Feature Mockups</span>
+          <span data-lang="pl">Mockupy funkcji</span>
+        </h2>
+        <p>
+          <span data-lang="en">Click any mockup to enlarge in full screen.</span>
+          <span data-lang="pl">Kliknij dowolny mockup, aby powiększyć go na pełnym ekranie.</span>
+        </p>
+      </div>
+      <div class="mockup-grid">
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="assets/01_offline_discreet_home.png" alt="Discreet offline home screen" loading="lazy">
+          <figcaption class="shot-caption">1. Discreet Offline Home</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="assets/02_step1_show_documents.png" alt="1-tap show documents mode" loading="lazy">
+          <figcaption class="shot-caption">2. 1-Tap Show Documents</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="assets/03_step2_fullscreen_viewer.png" alt="Full-screen document viewer with zoom" loading="lazy">
+          <figcaption class="shot-caption">3. Full-Screen PDF/Photo Viewer</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="assets/04_step3_categories_ocr.png" alt="4 document categories and offline OCR" loading="lazy">
+          <figcaption class="shot-caption">4. Document Categories &amp; Offline OCR</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="assets/05_step4_medication_stock.png" alt="Medication stock tracker and widget" loading="lazy">
+          <figcaption class="shot-caption">5. Medication Stock Tracker</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="assets/06_step5_therapy_journal.png" alt="Therapy journal and doctor PDF report" loading="lazy">
+          <figcaption class="shot-caption">6. Therapy Journal &amp; Doctor PDF</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="assets/07_step6_expenses_backup.png" alt="Expenses overview and encrypted backup" loading="lazy">
+          <figcaption class="shot-caption">7. Expenses &amp; Encrypted Backup</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Raw Screenshots -->
+    <section id="screenshots">
+      <div class="section-head">
+        <h2>
+          <span data-lang="en">Real In-App Screenshots</span>
+          <span data-lang="pl">Prawdziwe zrzuty ekranu z aplikacji</span>
+        </h2>
+        <p>
+          <span data-lang="en">Direct captures from the Android app (Material 3 UI, sample mock patient data).</span>
+          <span data-lang="pl">Bezpośrednie zrzuty ekranu z aplikacji Android (Material 3, przykładowe dane testowe).</span>
+        </p>
+      </div>
+      <div class="mockup-grid">
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="assets/screen_01_home.png" alt="App home screen" loading="lazy">
+          <figcaption class="shot-caption">Home Screen (Masked Details)</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="assets/screen_02_control_card.png" alt="Control card presentation view" loading="lazy">
+          <figcaption class="shot-caption">Quick Presentation Card</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="assets/screen_03_doc_preview.png" alt="Full-screen document preview" loading="lazy">
+          <figcaption class="shot-caption">Full-Screen Document Preview</figcaption>
+        </figure>
+        <figure class="shot-card" onclick="openLightbox(this)">
+          <img src="assets/screen_05_stock.png" alt="Medication stock view" loading="lazy">
+          <figcaption class="shot-caption">Medication Stock View</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="section-head">
+        <h2>
+          <span data-lang="en">Key Features</span>
+          <span data-lang="pl">Najważniejsze funkcje</span>
+        </h2>
+      </div>
+      <div class="feature-grid">
+        <article class="card">
+          <h3>🔒 100% Offline &amp; AES-256</h3>
+          <p>
+            <span data-lang="en">Encrypted Room + SQLCipher database and AES-256-GCM file vault backed by Android Keystore. Protected with PIN (PBKDF2), optional biometrics, auto-lock, and screenshot blocking (<code>FLAG_SECURE</code>). Zero <code>INTERNET</code> permission.</span>
+            <span data-lang="pl">Szyfrowana baza Room + SQLCipher oraz sejf plików AES-256-GCM z Android Keystore. Ochrona PIN (PBKDF2), biometria, auto-blokada i blokada zrzutów ekranu (<code>FLAG_SECURE</code>). Brak uprawnienia <code>INTERNET</code>.</span>
+          </p>
+        </article>
+        <article class="card">
+          <h3>⚡ 1-Tap “Show Documents” Mode</h3>
+          <p>
+            <span data-lang="en">Personal data stays masked on the discreet Home screen until needed. One tap opens a clean presentation deck (hiding private notes) with Patient Card, Full-Screen Photo/PDF Zoom, Completeness Checklist, and Clinic Contact.</span>
+            <span data-lang="pl">Dane osobowe są zamaskowane na dyskretnym ekranie głównym. Jedno kliknięcie otwiera czysty widok prezentacji (bez prywatnych notatek) z kartą pacjenta, pełnoekranowym podglądem PDF/zdjęć i kontaktem do kliniki.</span>
+          </p>
+        </article>
+        <article class="card">
+          <h3>📄 4 Categories &amp; On-Device OCR</h3>
+          <p>
+            <span data-lang="en">Organize Prescriptions, Medical Certificates (with expiry reminders), Pharmacy Receipts, and Medication Packaging. Built-in offline OCR helps extract dates, product names, and clinic details without sending a single byte online.</span>
+            <span data-lang="pl">Porządkuj recepty, zaświadczenia lekarskie (z przypomnieniami o wygaśnięciu), faktury z apteki i opakowania leków. Lokalny OCR offline pomaga odczytać daty, nazwy preparatów i dane kliniki bez wysyłania niczego w sieć.</span>
+          </p>
+        </article>
+        <article class="card">
+          <h3>📊 Stock Tracker &amp; Home Widget</h3>
+          <p>
+            <span data-lang="en">Visual remaining-supply bars (grams &amp; %) for active prescriptions, optional daily auto-deduction with pause support during breaks, and an Android home screen widget.</span>
+            <span data-lang="pl">Wizualne paski pozostałego zapasu (gramy i %) dla aktywnych preparatów, opcjonalne automatyczne odliczanie z pauzą podczas przerw oraz widżet na ekran główny Androida.</span>
+          </p>
+        </article>
+        <article class="card">
+          <h3>🗓️ Therapy Journal &amp; Doctor PDF</h3>
+          <p>
+            <span data-lang="en">Log sessions (dose, method, temperature, relief rating, side effects) in a private calendar and export a clean monthly PDF summary for your attending physician.</span>
+            <span data-lang="pl">Zapisuj sesje (dawka, metoda, temperatura, ocena ulgi, skutki uboczne) w prywatnym kalendarzu i eksportuj czytelny miesięczny raport PDF dla lekarza prowadzącego.</span>
+          </p>
+        </article>
+        <article class="card">
+          <h3>🌍 10 Languages &amp; Encrypted Backup</h3>
+          <p>
+            <span data-lang="en">Includes EN, PL, DE, CS, ES, FR, IT, NL, PT, and UK out of the box. Transfer your data safely to a new phone via password-encrypted <code>.cidbackup</code> files.</span>
+            <span data-lang="pl">Obsługuje 10 języków na start (PL, EN, DE, CS, ES, FR, IT, NL, PT, UK). Bezpiecznie przenieś dane na nowy telefon za pomocą szyfrowanych hasłem kopii <code>.cidbackup</code>.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Google Play Closed Beta -->
+    <section id="beta">
+      <div class="beta-box">
+        <div class="section-head" style="margin-bottom: 10px;">
+          <h2>
+            <span data-lang="en">Join the Free Google Play Closed Beta (14 Days)</span>
+            <span data-lang="pl">Dołącz do darmowych testów zamkniętych Google Play (14 dni)</span>
+          </h2>
+          <p>
+            <span data-lang="en">Google Play requires 12+ testers opted in for 14 days before public release. Joining takes 30 seconds and is completely free:</span>
+            <span data-lang="pl">Google Play wymaga udziału min. 12 testerów przez 14 dni przed premierą. Dołączenie zajmuje 30 sekund i jest całkowicie darmowe:</span>
+          </p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <h4><span data-lang="en">Join the Google Group</span><span data-lang="pl">Dołącz do grupy Google</span></h4>
+            <p><span data-lang="en">Use the same Google account you use in the Play Store on your Android device.</span><span data-lang="pl">Użyj tego samego konta Google, na którym korzystasz ze Sklepu Play na telefonie.</span></p>
+            <a class="btn btn-primary" href="https://groups.google.com/g/cannabis-id-testers" target="_blank" rel="noopener">Open Google Group</a>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <h4><span data-lang="en">Opt In as a Tester</span><span data-lang="pl">Zostań testerem</span></h4>
+            <p><span data-lang="en">Open the official Google Play testing opt-in link and click “Become a tester”.</span><span data-lang="pl">Otwórz oficjalny link testowy Google Play i kliknij „Zostań testerem”.</span></p>
+            <a class="btn btn-primary" href="https://play.google.com/apps/testing/pl.cannabisid.app" target="_blank" rel="noopener">Become a Tester</a>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <h4><span data-lang="en">Install from Google Play</span><span data-lang="pl">Zainstaluj z Google Play</span></h4>
+            <p><span data-lang="en">Download Cannabis ID directly from Google Play and keep it installed for 14 days.</span><span data-lang="pl">Pobierz Cannabis ID bezpośrednio z Google Play i potrzymaj zainstalowane przez 14 dni.</span></p>
+            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=pl.cannabisid.app" target="_blank" rel="noopener">Google Play Store</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Cannabis ID • Independent Android Project (<code>pl.cannabisid.app</code>)</div>
+      <div class="footer-links">
+        <a href="privacy/">Privacy Policy</a>
+        <a href="/">All Projects (damixb.github.io)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Close" onclick="closeLightbox()">×</button>
+    <img id="lightbox-img" src="" alt="Enlarged preview">
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('lang-pl', lang === 'pl');
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-pl').classList.toggle('active', lang === 'pl');
+    }
+    function openLightbox(card) {
+      const img = card.querySelector('img');
+      if (!img) return;
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-img').alt = img.alt;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
